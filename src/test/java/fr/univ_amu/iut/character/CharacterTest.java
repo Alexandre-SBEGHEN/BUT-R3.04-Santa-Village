@@ -15,8 +15,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CharacterTest {
 
-    class TestCharacter extends Character{
-        public TestCharacter(String name, Sex sex, int age) {
+    /**
+     * Classe concrète de test pour un
+     * personnage quelconque.
+     */
+    class ConcreteCharacter extends Character{
+        public ConcreteCharacter(String name, Sex sex, int age) {
             super(name, sex, age);
         }
     }
@@ -27,7 +31,7 @@ class CharacterTest {
      */
     @Test
     void decreaseSatiation() {
-        TestCharacter C1 = new TestCharacter("Kawthar", Sex.FEMALE, 20);
+        ConcreteCharacter C1 = new ConcreteCharacter("Kawthar", Sex.FEMALE, 20);
         assertEquals(1, C1.getSatiation());
         C1.increaseHunger(0.2);
         assertEquals(0.8, C1.getSatiation());
@@ -39,7 +43,7 @@ class CharacterTest {
      */
     @Test
     void decreaseEnergy() {
-        TestCharacter C2 = new TestCharacter("Timéo", Sex.MALE, 18);
+        ConcreteCharacter C2 = new ConcreteCharacter("Timéo", Sex.MALE, 18);
         assertEquals(1, C2.getEnergy());
         C2.increaseFatigue(0.4);
         assertEquals(0.6, C2.getEnergy());
@@ -52,7 +56,7 @@ class CharacterTest {
      */
     @Test
     void increaseHungerWithZero() {
-        TestCharacter C3 = new TestCharacter("Jenna", Sex.FEMALE, 40);
+        ConcreteCharacter C3 = new ConcreteCharacter("Jenna", Sex.FEMALE, 40);
         assertEquals(1, C3.getSatiation());
         assertThrows(IllegalArgumentException.class, () -> {C3.increaseHunger(0);});
     }
@@ -64,7 +68,7 @@ class CharacterTest {
      */
     @Test
     void increaseFatigueWithZero() {
-        TestCharacter C4 = new TestCharacter("James", Sex.MALE, 25);
+        ConcreteCharacter C4 = new ConcreteCharacter("James", Sex.MALE, 25);
         assertEquals(1, C4.getEnergy());
         assertThrows(IllegalArgumentException.class, () -> {C4.increaseFatigue(0);});
     }
@@ -76,7 +80,7 @@ class CharacterTest {
      */
     @Test
     void increaseHungerWithNegativeAmount() {
-        TestCharacter C5 = new TestCharacter("Emma", Sex.FEMALE, 30);
+        ConcreteCharacter C5 = new ConcreteCharacter("Emma", Sex.FEMALE, 30);
         assertEquals(1, C5.getSatiation());
         assertThrows(IllegalArgumentException.class, () -> {C5.increaseHunger(-0.3);});
     }
@@ -88,7 +92,7 @@ class CharacterTest {
      */
     @Test
     void increaseFatiguewithNegativeAmount() {
-        TestCharacter C6 = new TestCharacter("Jean", Sex.MALE, 19);
+        ConcreteCharacter C6 = new ConcreteCharacter("Jean", Sex.MALE, 19);
         assertEquals(1, C6.getEnergy());
         assertThrows(IllegalArgumentException.class, () -> {C6.increaseFatigue(-0.9);});
     }

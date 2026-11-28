@@ -15,10 +15,21 @@ public abstract class Character implements Playable {
     private String name;
     private Sex sex;
     private int age;
-    private Stamina satiation;
-    private Stamina energy;
+    private final Stamina satiation;
+    private final Stamina energy;
     private boolean resting;
-    private Stamina magic;
+    private final Stamina magic;
+
+    /**
+     * Permet de générer un nombre réel entre deux bornes.
+     *
+     * @param min La borne minimale.
+     * @param max La borne maximale.
+     * @return Le nombre généré.
+     */
+    private double generateRandom(double min, double max) {
+        return min + (max - min) * random.nextDouble();
+    }
 
     /**
      * Constructeur de personnage, permet de créer
@@ -115,14 +126,13 @@ public abstract class Character implements Playable {
      */
     public void increaseHunger(double amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("La valeur doit être suérieur à 0.");
+            throw new IllegalArgumentException("La valeur doit être supérieur à 0.");
         }
         satiation.change(-amount);
     }
 
     /**
-     * Retourne vrai si le personnag est en train de se reposer,
-     * et false s'il est pas.
+     * ìndique si le personnage est actuellement en train de se reposer.
      *
      * @return Est-ce que le personnage se repose ?
      */
@@ -139,7 +149,7 @@ public abstract class Character implements Playable {
      */
     public void increaseFatigue(double amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("La valeur doit être suérieur à 0.");
+            throw new IllegalArgumentException("La valeur doit être supérieur à 0.");
         }
         energy.change(-amount);
     }
@@ -165,14 +175,14 @@ public abstract class Character implements Playable {
     }
 
     /**
-     * Dépalce le perosnnage vers un autre bâtiment.
+     * Déplace le perosnnage vers un autre bâtiment.
      * Le déplacement doit mettre à jour le bâtiment,
-     * auquel le perosnnage est associé.
+     * auquel le personnage est associé.
      */
     //TODO Ajouter l'argument par rapport aux batiment.
     @Override
     public void move() {
-        //TODO : le batiment qui contient le personnage, le conttient plus. et que le nouveau batiment qu'on a mis en paramètre acceuille le personnage.
+        //TODO : le batiment qui contient le personnage, le contient plus. et que le nouveau batiment qu'on a mis en paramètre accueil le personnage.
     }
 
     /**
@@ -198,18 +208,18 @@ public abstract class Character implements Playable {
     public void rest() {
         //TODO le personnage peut pas manger pendant son repos
         this.resting = true;
-        this.energy.change(random.nextDouble());
+        this.energy.change(generateRandom(0.5, 0.75));
     }
 
     /**
      * Permet au personnage d'effectuer une activité.
-     * Augmente son niveau de fatigue d'une quantité,
-     * aléatoire comprise entre 0.5 et 0.75.
+     * Augmente son niveau de fatigue d'une quantité
+     * aléatoire.
      */
     @Override
     public void activity() {
-        double min = 0.5, max = 0.75;
-        increaseMagic(min + (max - min) * random.nextDouble());
+        increaseFatigue(generateRandom(0.01, 0.3));
+        increaseMagic(generateRandom(0.5, 0.75));
     }
 
 
