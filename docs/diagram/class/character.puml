@@ -79,6 +79,7 @@ abstract class Character {
  + getEnergy(): double
  + isResting(): boolean
  + increaseFatigue(amount: double): void
+ + increaseMagic(amount: double): void
  + getMagic(): double
 
  + emit(): void
