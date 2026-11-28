@@ -10,7 +10,7 @@ import fr.univ_amu.iut.character.Sex;
  */
 public abstract class Creature extends Character {
     /**
-     * Constructeur d'un creature.
+     * Constructeur d'une créature.
      *
      * @param name Le nom du personnage.
      * @param sex Le sexe du personnage.
