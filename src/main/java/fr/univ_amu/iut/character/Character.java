@@ -206,7 +206,6 @@ public abstract class Character implements Playable {
      */
     @Override
     public void rest() {
-        //TODO le personnage peut pas manger pendant son repos
         this.resting = true;
         this.energy.change(generateRandom(0.5, 0.75));
     }
@@ -218,6 +217,7 @@ public abstract class Character implements Playable {
      */
     @Override
     public void activity() {
+        this.resting = false;
         increaseFatigue(generateRandom(0.01, 0.3));
         increaseMagic(generateRandom(0.5, 0.75));
     }
