@@ -64,23 +64,32 @@ public class Pantry extends Building {
     }
 
     /**
-     * Essaie de prendre une certaine quantité
-     * de nourriture depuis la réserve.
+     * Prélève une quantité de nourriture dans la réserve.
+     * Si le stock est inférieur à la demande, seule la quantité
+     * restante est retirée.
      *
      * @param food Quelle nourriture prendre.
-     * @param howMany En quelle quantité en prendre.
-     * @return La quantité prise (0 = stock insuffisant)
+     * @param howMany Quantité demandée.
+     * @return La quantité réellement prélevée, au plus égale à {@code howMany}.
+     *         0 signifie qu'aucune unité n'a été retirée.
+     * @throws IllegalArgumentException Si un montant négatif ou nul est entré.
      */
     public int take(Food food, int howMany) {
-        return 0;
+        if (howMany <= 0)
+            throw new IllegalArgumentException("Le montant doit être strictement positif");
+
+        int taken = Math.min(howMany, this.stock.get(food));
+        if (taken > 0)
+            this.stock.replace(food, this.stock.get(food) - taken);
+        return taken;
     }
 
     /**
-     * Essaie de prendre une unité
-     * de nourriture depuis la réserve.
+     * Prélève une unité de nourriture dans la réserve.
+     * Si le stock est vide, rien n'est retiré.
      *
      * @param food Quelle nourriture prendre.
-     * @return La quantité prise (0 = stock insuffisant)
+     * @return La quantité réellement prélevée : 1, ou 0 si le stock est vide.
      */
     public int take(Food food) {
         return take(food, 1);
