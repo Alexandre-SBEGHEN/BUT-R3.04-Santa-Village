@@ -67,8 +67,8 @@ abstract OccupiableBuilding<Occupant: Character> {
  - occupants: Set<Occupant>
 
  + getCapacity(): int
- + getNumberOfOccupants(): int
  + getOccupants(): Set<Occupant>
+ + numberOfOccupants(): int
  + {abstract} welcome(character: Occupant): void
 }
 
