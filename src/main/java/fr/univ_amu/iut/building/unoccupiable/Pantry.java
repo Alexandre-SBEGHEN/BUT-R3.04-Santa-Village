@@ -14,7 +14,7 @@ import java.util.HashMap;
  *
  * @author Alexandre SBEGHEN
  */
-public class Pantry extends Building {
+public final class Pantry extends Building {
     private final Map<Food, Integer> stock;
 
     /**
@@ -23,9 +23,13 @@ public class Pantry extends Building {
      * @param open La réserve est-elle à ciel ouvert ?
      * @param area Superficie de la réserve.
      * @param defaultStock Stock de départ pour chaque nourriture.
+     * @throws IllegalArgumentException Si le stock de départ est négatif.
      */
     public Pantry(boolean open, double area, int defaultStock) {
         super(open, area);
+        if (defaultStock < 0)
+            throw new IllegalArgumentException("Le stock de départ doit être positif ou nul");
+
         this.stock = new HashMap<>();
         initializeStock(defaultStock);
     }

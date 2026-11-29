@@ -6,6 +6,8 @@ import fr.univ_amu.iut.food.Food;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.Map;
+
 /**
  * Test de la classe Pantry.
  *
@@ -22,22 +24,31 @@ public class PantryTest {
     @Test
     void createEmptyPantry() {
         Pantry pantry = new Pantry(true, 5);
-        assertFalse(pantry.getStock().isEmpty());
-        for (int i: pantry.getStock().values())
-            assertEquals(0, i);
+        assertEveryFood(pantry, 0);
     }
 
     /**
-     * Vérifie qu'une réserve créée avec un stock de départ
-     * donne cette même quantité à chaque nourriture.
+     * Vérifie qu'une réserve créée avec une quantité de départ
+     * donne cette quantité à chaque nourriture, y compris zéro.
+     *
+     * @param howMany Quantité de départ choisie.
      */
     @ParameterizedTest
     @ValueSource(ints = {0, 1, 3, 2, 5})
-    void createNotEmptyPantry(int howMany) {
+    void createWithStartingStock(int howMany) {
         Pantry pantry = new Pantry(true, 5, howMany);
-        assertFalse(pantry.getStock().isEmpty());
-        for (int i: pantry.getStock().values())
-            assertEquals(howMany, i);
+        assertEveryFood(pantry, howMany);
+    }
+
+    /**
+     * Vérifie qu'un stock de départ négatif est refusé.
+     *
+     * @param howMany Quantité de départ négative.
+     */
+    @ParameterizedTest
+    @ValueSource(ints = {-1, -5})
+    void createWithNegativeStock(int howMany) {
+        assertThrows(IllegalArgumentException.class, () -> new Pantry(true, 5, howMany));
     }
 
     /**
@@ -48,7 +59,7 @@ public class PantryTest {
     void takeOneAndSuccess() {
         Pantry pantry = new Pantry(true, 5, 5);
         assertEquals(1, pantry.take(Food.BARLEY_SUGAR));
-        assertEquals(4, pantry.getStock().get(Food.BARLEY_SUGAR));
+        assertFoodChanged(pantry, Food.BARLEY_SUGAR, 4, 5);
     }
 
     /**
@@ -59,6 +70,18 @@ public class PantryTest {
     void takeOneAndFail() {
         Pantry pantry = new Pantry(true, 5);
         assertEquals(0, pantry.take(Food.BARLEY_SUGAR));
+        assertEveryFood(pantry, 0);
+    }
+
+    /**
+     * Vérifie qu'une demande strictement comprise entre une unité
+     * et le stock prélève exactement cette quantité.
+     */
+    @Test
+    void takePartOfStock() {
+        Pantry pantry = new Pantry(true, 5, 5);
+        assertEquals(3, pantry.take(Food.BARLEY_SUGAR, 3));
+        assertFoodChanged(pantry, Food.BARLEY_SUGAR, 2, 5);
     }
 
     /**
@@ -69,7 +92,7 @@ public class PantryTest {
     void takeManyAndSuccess() {
         Pantry pantry = new Pantry(true, 5, 5);
         assertEquals(5, pantry.take(Food.BARLEY_SUGAR, 5));
-        assertEquals(0, pantry.getStock().get(Food.BARLEY_SUGAR));
+        assertFoodChanged(pantry, Food.BARLEY_SUGAR, 0, 5);
     }
 
     /**
@@ -81,26 +104,85 @@ public class PantryTest {
     void takeManyAndFail() {
         Pantry pantry = new Pantry(true, 5, 5);
         assertEquals(5, pantry.take(Food.BARLEY_SUGAR, 10));
-        assertEquals(0, pantry.getStock().get(Food.BARLEY_SUGAR));
+        assertFoodChanged(pantry, Food.BARLEY_SUGAR, 0, 5);
     }
 
     /**
      * Vérifie qu'une quantité demandée négative
-     * est refusée par une exception.
+     * est refusée et laisse le stock intact.
      */
     @Test
     void takeWithNegativeAmount() {
-        Pantry pantry = new Pantry(true, 5);
+        Pantry pantry = new Pantry(true, 5, 5);
         assertThrows(IllegalArgumentException.class, () -> pantry.take(Food.BARLEY_SUGAR, -1));
+        assertEveryFood(pantry, 5);
+    }
+
+    /**
+     * Vérifie qu'une quantité demandée nulle
+     * est refusée et laisse le stock intact.
+     */
+    @Test
+    void takeWithZeroAmount() {
+        Pantry pantry = new Pantry(true, 5, 5);
+        assertThrows(IllegalArgumentException.class, () -> pantry.take(Food.BARLEY_SUGAR, 0));
+        assertEveryFood(pantry, 5);
     }
 
     /**
      * Vérifie qu'une quantité demandée positive
-     * ne lève pas d'exception.
+     * ne lève pas d'exception, même si le stock est vide.
      */
     @Test
     void takeWithPositiveAmount() {
         Pantry pantry = new Pantry(true, 5);
-        assertDoesNotThrow(() -> {pantry.take(Food.BARLEY_SUGAR, 1);});
+        assertEquals(0, pantry.take(Food.BARLEY_SUGAR, 1));
+        assertEveryFood(pantry, 0);
+    }
+
+    /**
+     * Vérifie que {@code getStock} renvoie une copie immuable,
+     * qui ne suit pas un prélèvement ultérieur.
+     */
+    @Test
+    void getStockIsAnImmutableCopy() {
+        Pantry pantry = new Pantry(true, 5, 5);
+        Map<Food, Integer> snapshot = pantry.getStock();
+        assertThrows(UnsupportedOperationException.class, () -> snapshot.put(Food.BISCUIT, 9));
+        assertEquals(1, pantry.take(Food.BARLEY_SUGAR));
+        assertEquals(5, snapshot.get(Food.BARLEY_SUGAR));
+        assertFoodChanged(pantry, Food.BARLEY_SUGAR, 4, 5);
+    }
+
+    /**
+     * Vérifie que chaque nourriture est présente
+     * avec la même quantité.
+     *
+     * @param pantry Réserve observée.
+     * @param expected Quantité attendue pour chaque nourriture.
+     */
+    private static void assertEveryFood(Pantry pantry, int expected) {
+        Map<Food, Integer> stock = pantry.getStock();
+        assertEquals(Food.values().length, stock.size());
+        for (Food food : Food.values())
+            assertEquals(expected, stock.get(food));
+    }
+
+    /**
+     * Vérifie que seule la nourriture prélevée a changé de quantité.
+     *
+     * @param pantry Réserve observée.
+     * @param changed Nourriture dont la quantité doit différer.
+     * @param changedQuantity Quantité attendue pour cette nourriture.
+     * @param unchangedQuantity Quantité attendue pour les autres.
+     */
+    private static void assertFoodChanged(Pantry pantry, Food changed,
+                                          int changedQuantity, int unchangedQuantity) {
+        Map<Food, Integer> stock = pantry.getStock();
+        assertEquals(Food.values().length, stock.size());
+        for (Food food : Food.values()) {
+            int expected = food == changed ? changedQuantity : unchangedQuantity;
+            assertEquals(expected, stock.get(food));
+        }
     }
 }
