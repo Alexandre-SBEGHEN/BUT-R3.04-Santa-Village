@@ -1,6 +1,8 @@
 package fr.univ_amu.iut.building;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -57,5 +59,24 @@ public class BuildingTest {
         int expectedCleanlinessIndex = building.getCleanliness().ordinal() - 1;
         building.toGetDirtier();
         assertEquals(expectedCleanlinessIndex, building.getCleanliness().ordinal());
+    }
+
+    /**
+     * Vérifie qu'une aire négative est refusée.
+     *
+     * @param area Aire négative choisie.
+     */
+    @ParameterizedTest
+    @ValueSource(doubles = {0, -1, -5})
+    void createWithNegativeArea(double area) {
+        assertThrows(IllegalArgumentException.class, () -> new ConcreteBuilding(true, area));
+    }
+
+    /**
+     * Vérifie qu'une aire de valeur NaN est refusée.
+     */
+    @Test
+    void createWithNaNArea() {
+        assertThrows(IllegalArgumentException.class, () -> new ConcreteBuilding(true, Double.NaN));
     }
 }
