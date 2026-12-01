@@ -18,12 +18,22 @@ import java.util.Map;
 public class PantryTest {
 
     /**
+     * Vérifie qu'une réserve créée est fermée,
+     * avec ou sans stock de départ.
+     */
+    @Test
+    void createClosedPantry() {
+        assertFalse((new Pantry(5)).isOpen());
+        assertFalse((new Pantry(5, 0)).isOpen());
+    }
+
+    /**
      * Vérifie qu'une réserve créée sans stock de départ
      * contient une quantité nulle pour chaque nourriture.
      */
     @Test
     void createEmptyPantry() {
-        Pantry pantry = new Pantry(true, 5);
+        Pantry pantry = new Pantry(5);
         assertEveryFood(pantry, 0);
     }
 
@@ -36,7 +46,7 @@ public class PantryTest {
     @ParameterizedTest
     @ValueSource(ints = {0, 1, 3, 2, 5})
     void createWithStartingStock(int howMany) {
-        Pantry pantry = new Pantry(true, 5, howMany);
+        Pantry pantry = new Pantry(5, howMany);
         assertEveryFood(pantry, howMany);
     }
 
@@ -48,7 +58,7 @@ public class PantryTest {
     @ParameterizedTest
     @ValueSource(ints = {-1, -5})
     void createWithNegativeStock(int howMany) {
-        assertThrows(IllegalArgumentException.class, () -> new Pantry(true, 5, howMany));
+        assertThrows(IllegalArgumentException.class, () -> new Pantry(5, howMany));
     }
 
     /**
@@ -57,7 +67,7 @@ public class PantryTest {
      */
     @Test
     void takeOneAndSuccess() {
-        Pantry pantry = new Pantry(true, 5, 5);
+        Pantry pantry = new Pantry(5, 5);
         assertEquals(1, pantry.take(Food.BARLEY_SUGAR));
         assertFoodChanged(pantry, Food.BARLEY_SUGAR, 4, 5);
     }
@@ -68,7 +78,7 @@ public class PantryTest {
      */
     @Test
     void takeOneAndFail() {
-        Pantry pantry = new Pantry(true, 5);
+        Pantry pantry = new Pantry(5);
         assertEquals(0, pantry.take(Food.BARLEY_SUGAR));
         assertEveryFood(pantry, 0);
     }
@@ -79,7 +89,7 @@ public class PantryTest {
      */
     @Test
     void takePartOfStock() {
-        Pantry pantry = new Pantry(true, 5, 5);
+        Pantry pantry = new Pantry(5, 5);
         assertEquals(3, pantry.take(Food.BARLEY_SUGAR, 3));
         assertFoodChanged(pantry, Food.BARLEY_SUGAR, 2, 5);
     }
@@ -90,7 +100,7 @@ public class PantryTest {
      */
     @Test
     void takeManyAndSuccess() {
-        Pantry pantry = new Pantry(true, 5, 5);
+        Pantry pantry = new Pantry(5, 5);
         assertEquals(5, pantry.take(Food.BARLEY_SUGAR, 5));
         assertFoodChanged(pantry, Food.BARLEY_SUGAR, 0, 5);
     }
@@ -102,7 +112,7 @@ public class PantryTest {
      */
     @Test
     void takeManyAndFail() {
-        Pantry pantry = new Pantry(true, 5, 5);
+        Pantry pantry = new Pantry(5, 5);
         assertEquals(5, pantry.take(Food.BARLEY_SUGAR, 10));
         assertFoodChanged(pantry, Food.BARLEY_SUGAR, 0, 5);
     }
@@ -113,7 +123,7 @@ public class PantryTest {
      */
     @Test
     void takeWithNegativeAmount() {
-        Pantry pantry = new Pantry(true, 5, 5);
+        Pantry pantry = new Pantry(5, 5);
         assertThrows(IllegalArgumentException.class, () -> pantry.take(Food.BARLEY_SUGAR, -1));
         assertEveryFood(pantry, 5);
     }
@@ -124,7 +134,7 @@ public class PantryTest {
      */
     @Test
     void takeWithZeroAmount() {
-        Pantry pantry = new Pantry(true, 5, 5);
+        Pantry pantry = new Pantry(5, 5);
         assertThrows(IllegalArgumentException.class, () -> pantry.take(Food.BARLEY_SUGAR, 0));
         assertEveryFood(pantry, 5);
     }
@@ -135,7 +145,7 @@ public class PantryTest {
      */
     @Test
     void takeWithPositiveAmount() {
-        Pantry pantry = new Pantry(true, 5);
+        Pantry pantry = new Pantry(5);
         assertEquals(0, pantry.take(Food.BARLEY_SUGAR, 1));
         assertEveryFood(pantry, 0);
     }
@@ -146,7 +156,7 @@ public class PantryTest {
      */
     @Test
     void getStockIsAnImmutableCopy() {
-        Pantry pantry = new Pantry(true, 5, 5);
+        Pantry pantry = new Pantry(5, 5);
         Map<Food, Integer> snapshot = pantry.getStock();
         assertThrows(UnsupportedOperationException.class, () -> snapshot.put(Food.BISCUIT, 9));
         assertEquals(1, pantry.take(Food.BARLEY_SUGAR));
