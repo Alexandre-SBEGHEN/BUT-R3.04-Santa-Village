@@ -1,0 +1,44 @@
+@startuml
+
+/'
+    Private
+'/
+
+Village *---> Santa
+
+/'
+    Classes
+'/
+
+class Santa {
+ + checkup(building: Building): void
+ + askForMaintenance(building: Building): void
+ + transfer(character: Character, destination: Building): void
+}
+
+class Village {
+ - santa: Santa
+ - area: double
+ - usedArea: double
+ - capacity: int
+ - buildings: Set<Building>
+
+ + addCharacter(character: Character, to: Building): void
+ + addBuilding(building: Building): void
+
+ + numberOfCharacters(): int
+ + getCharacters(): Set<Character>
+ + numberOfBuildings(): int
+ + getBuildings(): Set<Building>
+
+ + randomlyMakeACharacterHungrier(): Character
+ + randomlyMakeACharacterMoreTired(): Character
+ + randomlyMakeABuildingDirtier(): Building
+ + randomlyIncreaseFoodStock(): Food
+
+ + checkup(building: Building): void
+ + askForMaintenance(building: Building): void
+ + transfer(character: Character, destination: Building): void
+}
+
+@enduml
