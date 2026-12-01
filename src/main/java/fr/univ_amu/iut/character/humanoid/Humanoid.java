@@ -17,9 +17,9 @@ public abstract class Humanoid extends Character {
     /**
      * Constructeur d’un humanoïde.
      *
-     * @param name Le nom de l'humanoïdes'.
-     * @param sex Le sexe de  l'humanoïdes.
-     * @param age L'âge de l'humanoïdes.
+     * @param name Le nom de l'humanoïde.
+     * @param sex Le sexe de l'humanoïde.
+     * @param age L'âge de l'humanoïde.
      */
     public Humanoid(String name, Sex sex, int age) {
         super(name, sex, age);
