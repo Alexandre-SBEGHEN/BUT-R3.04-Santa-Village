@@ -11,6 +11,8 @@ import java.util.HashMap;
  * <p>
  * Possède un stock qui associe chaque
  * nourriture à sa quantité dans la réserve.
+ * <p>
+ * Ce bâtiment est fermé.
  *
  * @author Alexandre SBEGHEN
  */
@@ -20,13 +22,12 @@ public final class Pantry extends Building {
     /**
      * Crée une réserve avec un stock de départ.
      *
-     * @param open La réserve est-elle à ciel ouvert ?
      * @param area Superficie de la réserve.
      * @param defaultStock Stock de départ pour chaque nourriture.
      * @throws IllegalArgumentException Si le stock de départ est négatif.
      */
-    public Pantry(boolean open, double area, int defaultStock) {
-        super(open, area);
+    public Pantry(double area, int defaultStock) {
+        super(false, area);
         if (defaultStock < 0)
             throw new IllegalArgumentException("Le stock de départ doit être positif ou nul");
 
@@ -38,11 +39,10 @@ public final class Pantry extends Building {
      * Crée une réserve vide, <em>i.e.</em> un stock
      * de départ nul pour chaque nourriture.
      *
-     * @param open La réserve est-elle à ciel ouvert ?
      * @param area Superficie de la réserve.
      */
-    public Pantry(boolean open, double area) {
-        super(open, area);
+    public Pantry(double area) {
+        super(false, area);
         this.stock = new HashMap<>();
         initializeStock(0);
     }
