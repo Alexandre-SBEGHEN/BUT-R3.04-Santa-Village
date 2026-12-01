@@ -4,13 +4,13 @@ package fr.univ_amu.iut.building;
  * Bâtiment quelconque.
  * <p>
  * Un bâtiment est fermé/ouvert, possède
- * une superficie (en mètrse carré) et un
+ * une superficie (en mètres carrés) et un
  * niveau de propreté.
  * <p>
  * Lors de sa création, un bâtiment est propre
  * par défaut.
  *
- * @author Alexandre
+ * @author Alexandre SBEGHEN
  */
 public abstract class Building {
     private final boolean open;
