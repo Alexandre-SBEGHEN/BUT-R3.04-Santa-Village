@@ -12,9 +12,9 @@ public abstract class Creature extends Character {
     /**
      * Constructeur d'une créature.
      *
-     * @param name Le nom du personnage.
-     * @param sex Le sexe du personnage.
-     * @param age L'âge du personnage.
+     * @param name Le nom de la créature.
+     * @param sex Le sexe de la créature.
+     * @param age L'âge de la créature.
      */
     public Creature(String name, Sex sex, int age) {
         super(name, sex, age);
