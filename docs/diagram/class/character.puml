@@ -102,6 +102,8 @@ class Sprite {
  - prankster: bool
 
  + isPrankstering(): bool
+ + stopPrankstering(): void
+ + becomePrankstering(): void
  + enjoy(): void
  + work(): void
  + beFantastic(): void
