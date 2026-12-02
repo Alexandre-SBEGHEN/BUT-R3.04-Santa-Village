@@ -54,6 +54,7 @@ public class Sprite extends Humanoid implements SelfEntertainable, Worker, Fanta
     /**
      * Permet au lutin de se divertir.
      */
+    @Override
     public void enjoy() {
         System.out.println("Yopiiii, je suis en train de me divertir");
     }
@@ -61,6 +62,7 @@ public class Sprite extends Humanoid implements SelfEntertainable, Worker, Fanta
     /**
      * Permet au lutin de travailler et augmente son niveau fatigue.
      */
+    @Override
     public void work() {
         increaseFatigue(0.25);
         System.out.println("Je travail");
@@ -69,6 +71,7 @@ public class Sprite extends Humanoid implements SelfEntertainable, Worker, Fanta
     /**
      * Permet au lutin d'être fantastique.
      */
+    @Override
     public void beFantastic() {
         System.out.println("Je suis fantastic");
     }
