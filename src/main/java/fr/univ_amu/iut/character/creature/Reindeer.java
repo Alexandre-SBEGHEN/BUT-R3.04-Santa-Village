@@ -21,4 +21,12 @@ public class Reindeer extends Creature{
     public Reindeer(String name, Sex sex, int age) {
         super(name, sex, age);
     }
+
+    /**
+     * Permet à un renne d'émettre un son.
+     */
+    @Override
+    public void emit() {
+        System.out.println("Cling cling cling...");
+    }
 }
