@@ -29,4 +29,11 @@ public class SnowMan extends Creature implements FantasticBeing {
     public void beFantastic() {
         System.out.println("Je suis fantastique.");
     }
+    /**
+     * Permet au bonhomme de neige d'émettre un son.
+     */
+    @Override
+    public void emit(){
+        System.out.println("Vive le vent !");
+    }
 }
