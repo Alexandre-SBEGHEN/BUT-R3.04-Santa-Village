@@ -33,4 +33,12 @@ public class Elf extends Humanoid implements Worker {
         increaseFatigue(0.34);
         increaseMagic(0.05);
     }
+
+    /**
+     * Permet à l'elfe d'émettre un son.
+     */
+    @Override
+    public void emit() {
+        System.out.println("Ting ting ting...");
+    }
 }
