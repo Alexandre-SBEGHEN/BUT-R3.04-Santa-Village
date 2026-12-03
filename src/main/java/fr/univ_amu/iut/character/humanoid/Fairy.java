@@ -40,4 +40,12 @@ public class Fairy extends Humanoid implements Worker, FantasticBeing {
         increaseFatigue(0.29);
         System.out.println("Je travail");
     }
+
+    /**
+     * Permet à la fée d'émettre un son.
+     */
+    @Override
+    public void emit() {
+        System.out.println("Bzzz... bzzz...");
+    }
 }
