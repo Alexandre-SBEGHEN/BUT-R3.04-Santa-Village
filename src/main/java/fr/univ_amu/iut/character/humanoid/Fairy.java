@@ -38,7 +38,7 @@ public class Fairy extends Humanoid implements Worker, FantasticBeing {
     @Override
     public void work() {
         increaseFatigue(0.29);
-        System.out.println("Je travail");
+        System.out.println("Je travaille");
     }
 
     /**
