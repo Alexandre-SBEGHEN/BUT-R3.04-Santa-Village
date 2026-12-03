@@ -27,5 +27,6 @@ public class SnowMan extends Creature implements FantasticBeing {
      */
     @Override
     public void beFantastic() {
+        System.out.println("Je suis fantastique.");
     }
 }
