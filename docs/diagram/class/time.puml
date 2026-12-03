@@ -1,0 +1,10 @@
+@startuml
+
+class Time {
+ - {static} instance: Time
+
+ - <<create>> Time()
+ + {static} get(): Time
+}
+
+@enduml
