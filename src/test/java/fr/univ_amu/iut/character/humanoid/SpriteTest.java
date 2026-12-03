@@ -26,7 +26,7 @@ public class SpriteTest {
      * Vérifie qu'un lutin peut devenir farceur.
      */
     @Test
-    void beingPrankstiring() {
+    void beingPrankstering() {
         Sprite S2 = new Sprite("Loki", Sex.MALE, 30);
         S2.becomePrankstering();
         assertTrue(S2.isPrankstering());
@@ -38,7 +38,7 @@ public class SpriteTest {
      * Vérifie qu'un lutin peut cesser d'être farceur.
      */
     @Test
-    void StopPrankstiring() {
+    void stopPrankstiring() {
         Sprite S3 = new Sprite("Mimi", Sex.FEMALE, 19);
         S3.stopPrankstering();
         assertFalse(S3.isPrankstering());
