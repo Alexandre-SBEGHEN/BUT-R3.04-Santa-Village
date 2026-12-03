@@ -65,7 +65,7 @@ public class Sprite extends Humanoid implements SelfEntertainable, Worker, Fanta
     @Override
     public void work() {
         increaseFatigue(0.25);
-        System.out.println("Je travail");
+        System.out.println("Je travaille");
     }
 
     /**
