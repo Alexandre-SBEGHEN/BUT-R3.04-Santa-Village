@@ -9,6 +9,8 @@ import fr.univ_amu.iut.character.Sex;
  * Cette classe hérite de Creature et implémente
  * l'interface FantasticBeing.
  * Un lycanthrope peut devenir fantastique.
+ *
+ * @author Kawthar CHAIB EDDOUR.
  */
 public class Lycanthrope extends Creature implements FantasticBeing {
     /**
@@ -29,5 +31,13 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     public void beFantastic() {
         System.out.println("Je suis fantastique.");
         increaseMagic(0.17);
+    }
+
+    /**
+     * Permet au lycanthrope de émettre un son.
+     */
+    @Override
+    public void emit() {
+        System.out.println("Aouuuuuh !");
     }
 }
