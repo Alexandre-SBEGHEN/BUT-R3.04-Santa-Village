@@ -51,7 +51,7 @@ class SantaHouse
 
 class ClockTower {
  + totalMagic(): double
- + time(): Time
+ + time(): TimeStamp
 }
 
 class Pantry {
