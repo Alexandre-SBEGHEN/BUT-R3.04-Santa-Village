@@ -1,7 +1,8 @@
-package fr.univ_amu.iut.character.creature;
+package fr.univ_amu.iut.character.creature.lycanthrope;
 
 import fr.univ_amu.iut.character.FantasticBeing;
 import fr.univ_amu.iut.character.Sex;
+import fr.univ_amu.iut.character.creature.Creature;
 
 /**
  * Représente un lycanthrope dans le jeu.
