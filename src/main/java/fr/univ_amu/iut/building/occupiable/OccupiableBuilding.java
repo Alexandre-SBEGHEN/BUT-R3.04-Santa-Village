@@ -115,4 +115,19 @@ public abstract class OccupiableBuilding<Occupant extends Character> extends Bui
      * @param character Personnage à accueillir
      */
     public abstract void welcome(Occupant character);
+    /**
+     * Ajoute un occupant au bâtiment.
+     *
+     * Méthode ajoutée par Manal Bartal pour permettre
+     * aux classes filles d'ajouter des occupants.
+     *
+     * @param character Personnage à ajouter.
+     * @throws IllegalStateException Si le bâtiment est plein.
+     */
+    protected void addOccupant(Occupant character) {
+        if (numberOfOccupants() >= capacity)
+            throw new IllegalStateException("Le bâtiment est plein");
+
+        occupants.add(character);
+    }
 }
