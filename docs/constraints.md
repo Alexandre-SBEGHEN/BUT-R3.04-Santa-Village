@@ -35,5 +35,4 @@ Ce document contient des règles d'admission et de refus que le diagramme de cla
 
 | Situation | Problème | Solution |
 |-|-|-|
-| Ils peuvent accueillir les **créatures fantastiques**<br>(= créature **ET** fantastique) | Les créatures incluent des personnages non fantastiques, et l'interface `FantasticBeing` est implémentée par des personnages non créatures | Accepter toutes les créatures, mais lancer une exception si elle n'est pas fantastique (= n'implémente pas `FantasticBeing`) |
-.
+| Ils accueillent les **créatures fantastiques** : une créature qui implémente aussi `FantasticBeing` | Le renne est une créature sans être fantastique. Le lutin et la fée sont fantastiques sans être des créatures. Le type `Creature` seul laisserait entrer le renne | `welcome` accepte toute `Creature` et lance une exception si elle n'implémente pas `FantasticBeing` |
