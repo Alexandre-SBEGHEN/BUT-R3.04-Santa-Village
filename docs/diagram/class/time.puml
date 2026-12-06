@@ -25,6 +25,7 @@ class Time {
  + {static} get(): Time
 
  + getTimeStamp(): TimeStamp
+ + waitFor(days: int, hours: int): TimeStamp
 }
 
 @enduml
