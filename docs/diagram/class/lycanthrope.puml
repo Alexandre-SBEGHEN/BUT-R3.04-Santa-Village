@@ -1,0 +1,315 @@
+@startuml
+
+/'
+    Liaisons
+'/
+
+Lycanthrope .up.> AgeCategory
+Lycanthrope .up.> DominanceRank
+Lycanthrope .up.> HowlType
+Lycanthrope ..> Howl
+Lycanthrope --> "0..1" Pack
+
+Pack o-- Lycanthrope
+Pack *-- AlphaCouple
+
+Howl .up.> HowlType
+Howl --> Lycanthrope
+
+AlphaCouple --> "male" Lycanthrope
+AlphaCouple --> "female" Lycanthrope
+
+Colony o-up-> Pack
+
+/'
+    Classes
+'/
+
+enum AgeCategory {
+ YOUNG
+ ADULT
+ OLD
+
+ - name: String
+
+ + getName(): String
+}
+
+enum DominanceRank {
+ ALPHA
+ BETA
+ GAMMA
+ DELTA
+ EPSILON
+ ZETA
+ ETA
+ THETA
+ IOTA
+ KAPPA
+ LAMBDA
+ MU
+ NU
+ XI
+ OMICRON
+ PI
+ RHO
+ SIGMA
+ TAU
+ UPSILON
+ PHI
+ CHI
+ PSI
+ OMEGA
+
+ - name: String
+
+ + getName(): String
+}
+
+enum HowlType {
+ MEMBERSHIP
+ DOMINATION
+ SUBMISSION
+ AGGRESSION
+
+ - name: String
+
+ + getName(): String
+}
+
+class Howl {
+ - type: HowlType
+ - emitter: Lycanthrope
+
+ + showCharacteristics(): void
+}
+
+class Lycanthrope {
+ - ageCategory: AgeCategory
+ - force: int
+ - dominanceFactor: int
+ - dominanceRank: DominanceRank
+ - impetuosity: int
+ - pack: Pack
+
+ + level(): double
+ + showCharacteristics(): void
+ + howl(howlType: HowlType): Howl
+ + hear(howl: Howl): void
+ + dominate(target: Lycanthrope): Howl
+ + leavePack(): void
+ + turnIntoHuman(): void
+}
+
+class AlphaCouple {
+ - male: Lycanthrope
+ - female: Lycanthrope
+
+ + showCharacteristics(): void
+ + reproduce(): Set<Lycanthrope>
+}
+
+class Pack {
+ - place: OccupiableBuilding<?>
+ - couple: AlphaCouple
+ - lycanthropes: Set<Lycanthrope>
+
+ + getLycanthropes(): Set<Lycanthrope>
+ + add(lycanthrope: Lycanthrope): void
+ + remove(lycanthrope: Lycanthrope): void
+ + showCharacteristics(): void
+ + showLycanthropes(): void
+ + establishHierarchy(lycanthropes: Set<Lycanthrope>): void
+ + formCouple(male: Lycanthrope): void
+ + launchReproduction(): void
+ + decreaseRanks(): void
+ + declareOmegas(): void
+}
+
+class Colony {
+ - packs: Set<Pack>
+
+ + showLycanthropes(): void
+ + passTime(): void
+}
+
+/'
+    Notes
+'/
+
+note left of Lycanthrope::level
+ Calculé à partir de la catégorie
+ d'âge, de la force, du facteur
+ de domination et du rang.
+
+ Sans rang, le calcul n'utilise
+ que les trois autres.
+end note
+
+note right of Lycanthrope::howl
+ Renvoie le hurlement émis.
+ La colonie le diffuse.
+ Elle ne rediffuse pas une réponse.
+end note
+
+note right of Lycanthrope::hear
+ Il peut entendre un hurlement
+ s'il est en capacité de le faire.
+end note
+
+note top of Lycanthrope
+ Tout ce qui est issu de
+ la partie 1 (attributs et méthodes)
+ n'est pas réécrit, mais on suppose
+ que c'est présent.
+
+ Cela permet d'éviter de surcharger
+ le diagramme de Character.
+end note
+
+note left of Lycanthrope::pack
+ Si le lycanthrope n'appartient à
+ aucune meute, l'attribut peut
+ être « null ».
+end note
+
+note left of Lycanthrope::dominanceRank
+ Sans meute, le rang est vide.
+end note
+
+note left of Lycanthrope::dominate
+ Il tente seulement s'il juge la cible
+ inférieure ou égale à sa force,
+ selon son impétuosité,
+ et si ce n'est pas la femelle α.
+
+ S'il tente, il renvoie le hurlement
+ de domination. La colonie le diffuse.
+
+ S'il a un niveau supérieur,
+ ou si la cible est ω, il domine :
+ son facteur monte et les rangs
+ s'échangent. Sinon la cible
+ devient agressive.
+
+ Le soumis ou l'agressé
+ baisse son facteur.
+
+ Les lycanthropes ne se tuent pas
+ entre eux.
+end note
+
+note left of Lycanthrope::leavePack
+ Les ω, et ceux qui ont échoué
+ à devenir le mâle α,
+ deviennent parfois solitaires.
+
+ Le rang devient vide.
+end note
+
+note right of Lycanthrope::turnIntoHuman
+ Selon son niveau, il peut quitter
+ la meute et l'enclos.
+ Cela équivaut à la mort.
+
+ Cela peut bouleverser
+ l'organisation de la meute.
+end note
+
+note left of Howl
+ Un hurlement s'entend de partout.
+
+ L'appartenance reçoit une réponse
+ du même type, qui ne se propage pas.
+ Les autres meutes peuvent répondre
+ par leur propre appartenance.
+
+ La domination appelle la soumission
+ ou l'agressivité. L'agressivité
+ vise aussi les ω.
+end note
+
+note right of Pack
+ place est l'endroit de la partie 1.
+ Un endroit ne porte qu'une meute.
+end note
+
+note left of Pack::getLycanthropes
+ Cette méthode doit renvoyer
+ une copie immutable de l'ensemble
+ des lycanthropes.
+end note
+
+note left of Pack::formCouple
+ Le mâle α est le mâle adulte
+ le plus fort. La femelle α est
+ la femelle adulte la plus forte
+ à la constitution, puis la femelle
+ adulte de plus haut niveau
+ quand le mâle α est dominé.
+
+ L'ancien couple est déchu.
+ La femelle déchue prend le rang
+ de son ancien mâle.
+end note
+
+note left of Pack::launchReproduction
+ La meute décide de la saison,
+ puis ajoute les jeunes rendus
+ par le couple α.
+end note
+
+note left of Pack::decreaseRanks
+ Sous un seuil de facteur,
+ le lycanthrope perd un rang,
+ sauf s'il est le dernier
+ de son sexe à le porter.
+end note
+
+note left of Pack::declareOmegas
+ Les ω sont les adultes
+ dont la force est insuffisante
+ par rapport à la moyenne
+ de la meute.
+end note
+
+note right of AlphaCouple
+ Le mâle et la femelle
+ font partie de la meute.
+end note
+
+note left of AlphaCouple::reproduce
+ La saison des amours n'a pas lieu
+ toute l'année. Seul le couple α
+ se reproduit.
+
+ La portée compte de 1 à 7 jeunes,
+ de rang γ, ou β s'il n'y a pas
+ encore de β.
+ Elle renvoie ces jeunes.
+end note
+
+note right of Colony
+ La colonie réunit les meutes.
+ Chaque meute a son endroit,
+ et cet endroit ne porte
+ qu'une meute.
+end note
+
+note left of Colony::passTime
+ À chaque passage :
+ une nouvelle meute s'il y a
+ au moins un mâle et une femelle
+ solitaires au même endroit sans meute ;
+ la saison des amours et la reproduction ;
+ l'évolution naturelle des hiérarchies ;
+ le vieillissement de certains lycanthropes,
+ qui change leur catégorie d'âge ;
+ des hurlements au hasard ;
+ la transformation de certains en humains.
+
+ Les solitaires sont les lycanthropes
+ de cet endroit dont la meute est vide.
+end note
+
+@enduml
