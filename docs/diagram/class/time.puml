@@ -1,10 +1,30 @@
 @startuml
 
+/'
+    Liaisons
+'/
+
+Time .up.> TimeStamp
+
+/'
+    Classes
+'/
+
+record TimeStamp {
+ + day: int
+ + hour: int
+}
+
 class Time {
  - {static} instance: Time
 
+ - day: int
+ - hour: int
+
  - <<create>> Time()
  + {static} get(): Time
+
+ + getTimeStamp(): TimeStamp
 }
 
 @enduml
