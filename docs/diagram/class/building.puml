@@ -45,6 +45,7 @@ abstract class Building {
  + getArea(): double
  + getCleanliness(): Cleanliness
  + toGetDirtier(): void
+ + maintain(): void
 }
 
 class SantaHouse
