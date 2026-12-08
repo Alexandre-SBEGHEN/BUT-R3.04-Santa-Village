@@ -13,6 +13,18 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TimeTest {
 
     /**
+     * Vérifie que deux appels successifs
+     * à {@code get()} renvoient vers la
+     * même instance.
+     */
+    @Test
+    void getReturnsSameInstance() {
+        Time i1 = Time.get();
+        Time i2 = Time.get();
+        assertSame(i1, i2);
+    }
+
+    /**
      * Vérifie qu'une attente nulle ne déplace pas l'horloge.
      * Le {@code TimeStamp} renvoyé est cette durée nulle.
      */
