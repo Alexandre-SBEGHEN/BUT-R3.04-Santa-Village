@@ -1,0 +1,37 @@
+package fr.univ_amu.iut.character.creature.lycanthrope.colony;
+
+import fr.univ_amu.iut.character.creature.lycanthrope.Lycanthrope;
+
+/**
+ * Représente un hurlement émis par un lycanthrope.
+ * <p>
+ * Il s'entend de partout.
+ * Il ne cherche pas ses auditeurs :
+ * le lycanthrope le renvoie, et la colonie le diffuse.
+ * Une réponse ne se rediffuse pas.
+ *
+ * @author Alexandre SBEGHEN
+ */
+public class Howl {
+    private final HowlType type;
+    private final Lycanthrope emitter;
+
+    /**
+     * Crée un hurlement.
+     *
+     * @param type Le type du hurlement.
+     * @param emitter Le lycanthrope qui l'émet.
+     */
+    public Howl(HowlType type, Lycanthrope emitter) {
+        this.type = type;
+        this.emitter = emitter;
+    }
+
+    /**
+     * Affiche le type du hurlement et son émetteur.
+     */
+    public void showCharacteristics() {
+        System.out.println("Type de hurlement : " + this.type.getName());
+        System.out.println("Hurleur : " + this.emitter.getName());
+    }
+}
