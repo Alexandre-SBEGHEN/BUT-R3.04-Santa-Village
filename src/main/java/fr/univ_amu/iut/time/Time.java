@@ -64,7 +64,7 @@ public class Time {
      * @param days Nombre de jours à attendre.
      * @param hours Nombre d'heures à attendre.
      * @return La durée, avec une heure entre 0 et 23.
-     * @throws IllegalArgumentException Si {@code day} ou {@code hour} est négatif.
+     * @throws IllegalArgumentException Si {@code days} ou {@code hours} est négatif.
      */
     public synchronized TimeStamp waitFor(int days, int hours) {
         if (days < 0 || hours < 0)
