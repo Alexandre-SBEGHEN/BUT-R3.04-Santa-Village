@@ -1,4 +1,4 @@
-package fr.univ_amu.iut.building;
+package fr.univ_amu.iut.building.occupiable;
 
 import fr.univ_amu.iut.character.Sex;
 import fr.univ_amu.iut.character.humanoid.Humanoid;
@@ -36,7 +36,7 @@ public class DormitoryTest {
      */
     @Test
     void welcomeAcceptedHumanoid(){
-        Dormitory<Sex> dormitory = new Dormitory<>(100,2, Sex.FEMALE);
+        Dormitory dormitory = new Dormitory(100,2, Sex.FEMALE);
         Humanoid character = new ConcreteHumanoid("Aria", Sex.FEMALE, 20);
 
         dormitory.welcome(character);
@@ -50,7 +50,7 @@ public class DormitoryTest {
      */
     @Test
     void welcomeWrongSex(){
-        Dormitory<Sex> dormitory = new Dormitory<>(100, 2, Sex.FEMALE);
+        Dormitory dormitory = new Dormitory(100, 2, Sex.FEMALE);
         Humanoid character = new ConcreteHumanoid("Léo", Sex.MALE, 20);
 
         assertThrows(IllegalArgumentException.class, () -> dormitory.welcome(character));
@@ -61,7 +61,7 @@ public class DormitoryTest {
      */
     @Test
     void welcomeFullDormitory(){
-        Dormitory<Sex> dormitory = new Dormitory<>(100, 1, Sex.FEMALE);
+        Dormitory dormitory = new Dormitory(100, 1, Sex.FEMALE);
         Humanoid first = new ConcreteHumanoid("Premier", Sex.FEMALE, 20);
         Humanoid second = new ConcreteHumanoid("Deuxième", Sex.FEMALE, 20);
 
@@ -78,7 +78,7 @@ public class DormitoryTest {
      */
     @Test
     void welcomeNullHumanoid(){
-        Dormitory<Sex> dormitory = new Dormitory<>(100, 2, Sex.FEMALE);
+        Dormitory dormitory = new Dormitory(100, 2, Sex.FEMALE);
 
         assertThrows(NullPointerException.class, () -> dormitory.welcome(null));
     }
@@ -87,7 +87,7 @@ public class DormitoryTest {
      */
     @Test
     void welcomeZeroCapacity() {
-        Dormitory<Sex> dormitory = new Dormitory<>(100, 0, Sex.FEMALE);
+        Dormitory dormitory = new Dormitory(100, 0, Sex.FEMALE);
         Humanoid character = new ConcreteHumanoid("Test", Sex.FEMALE, 20);
 
         assertThrows(IllegalStateException.class,
@@ -102,7 +102,7 @@ public class DormitoryTest {
     @Test
     void createWithNullSex() {
         assertThrows(NullPointerException.class,
-                () -> new Dormitory<>(100, 2, null));
+                () -> new Dormitory(100, 2, null));
     }
 
 }

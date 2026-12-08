@@ -78,7 +78,8 @@ abstract OccupiableBuilding<Occupant: Character> {
  + {abstract} welcome(character: Occupant): void
 }
 
-class Dormitory<WhichSex: Sex> {
+class Dormitory {
+ - acceptedSex: Sex
  + welcome(character: Occupant): void
 }
 
