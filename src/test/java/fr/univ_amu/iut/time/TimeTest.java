@@ -102,6 +102,7 @@ public class TimeTest {
 
     /**
      * Vérifie qu'une attente négative est refusée.
+     * L'horloge ne bouge pas.
      */
     @Test
     void waitForNegativeDuration() {
@@ -111,6 +112,7 @@ public class TimeTest {
         assertThrows(IllegalArgumentException.class, () -> time.waitFor(-1, 0));
         assertThrows(IllegalArgumentException.class, () -> time.waitFor(0, -1));
         assertThrows(IllegalArgumentException.class, () -> time.waitFor(-1, -1));
+        assertEquals(new TimeStamp(0, 0), time.getTimeStamp());
 
         Time.destroy();
     }
