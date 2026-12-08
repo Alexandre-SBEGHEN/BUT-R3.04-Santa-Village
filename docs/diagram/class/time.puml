@@ -23,6 +23,7 @@ class Time {
 
  - <<create>> Time()
  + {static} get(): Time
+ + {static} destroy(): void
 
  + getTimeStamp(): TimeStamp
  + waitFor(days: int, hours: int): TimeStamp
