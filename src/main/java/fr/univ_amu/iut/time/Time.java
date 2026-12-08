@@ -61,18 +61,18 @@ public class Time {
      * L'instant renvoyé est la durée demandée, ramenée ainsi,
      * et non le nouvel instant de l'horloge.
      *
-     * @param day Nombre de jours à attendre.
-     * @param hour Nombre d'heures à attendre.
+     * @param days Nombre de jours à attendre.
+     * @param hours Nombre d'heures à attendre.
      * @return La durée, avec une heure entre 0 et 23.
      * @throws IllegalArgumentException Si {@code day} ou {@code hour} est négatif.
      */
-    public synchronized TimeStamp waitFor(int day, int hour) {
-        if (day < 0 || hour < 0)
+    public synchronized TimeStamp waitFor(int days, int hours) {
+        if (days < 0 || hours < 0)
             throw new IllegalArgumentException("On ne peut pas remonter dans le temps");
 
-        this.hour += hour;
-        this.day = this.day + day + this.hour / 24;
+        this.hour += hours;
+        this.day = this.day + days + this.hour / 24;
         this.hour %= 24;
-        return new TimeStamp(day + hour / 24, hour % 24);
+        return new TimeStamp(days + hours / 24, hours % 24);
     }
 }
