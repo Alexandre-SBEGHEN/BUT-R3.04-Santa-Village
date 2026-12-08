@@ -11,8 +11,7 @@ public enum AgeCategory {
     /** La catégorie des adultes. */
     ADULT("adulte"),
     /** La catégorie des lycanthropes âgés. */
-    OLD("vieux")
-    ;
+    OLD("vieux");
 
     private final String name;
     /**
