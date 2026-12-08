@@ -45,6 +45,7 @@ abstract class Building {
  + getArea(): double
  + getCleanliness(): Cleanliness
  + toGetDirtier(): void
+ + maintain(): void
 }
 
 class SantaHouse
@@ -78,7 +79,8 @@ abstract OccupiableBuilding<Occupant: Character> {
  # addOccupant(character: Occupant): void
 }
 
-class Dormitory<WhichSex: Sex> {
+class Dormitory {
+ - acceptedSex: Sex
  + welcome(character: Occupant): void
 }
 

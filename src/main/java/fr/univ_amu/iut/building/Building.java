@@ -104,4 +104,20 @@ public abstract class Building {
 
         this.cleanliness = Cleanliness.values()[this.cleanliness.ordinal() - 1];
     }
+
+    /**
+     * Effectue l'entretien du bâtiment.
+     * <p>
+     * Le bâtiment retrouve son niveau de propreté maximal.
+     *
+     * @throws IllegalStateException Si le bâtiment est déjà propre.
+     */
+    public void maintain() {
+        if (this.cleanliness != Cleanliness.BAD) {
+            throw new IllegalStateException(
+                    "Le bâtiment doit être sale pour être entretenu."
+            );
+        }
+        this.cleanliness = Cleanliness.GOOD;
+    }
 }

@@ -23,7 +23,7 @@ Ce document contient des règles d'admission et de refus que le diagramme de cla
 ### Les dortoirs
 | Situation | Problème | Solution |
 |-|-|-|
-| Les dortoirs sont **non-mixtes** | Si le type des occupants convient, rien ne nous empêche d'en mettre de n'importe quel sexe | Lancer une exception si le sexe de l'occupant à accueillir n'est pas celui accepté par le dortoir (`WhichSex`) |
+| Les dortoirs sont **non-mixtes** | Si le type des occupants convient, rien ne nous empêche d'en mettre de n'importe quel sexe | Lancer une exception si le sexe de l'occupant à accueillir n'est pas celui accepté par le dortoir (`acceptedSex`) |
 
 ### L'atelier de fabrication
 
