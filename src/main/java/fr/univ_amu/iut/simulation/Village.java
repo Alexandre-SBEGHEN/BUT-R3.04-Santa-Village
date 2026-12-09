@@ -1,5 +1,6 @@
 package fr.univ_amu.iut.simulation;
 
+import fr.univ_amu.iut.building.UniqueBuilding;
 import fr.univ_amu.iut.building.occupiable.OccupiableBuilding;
 import fr.univ_amu.iut.food.Food;
 import java.util.Set;
@@ -130,11 +131,28 @@ public final class Village {
      * @param building Le bâtiment à ajouter.
      */
     public void addBuilding(Building building) {
-        // TODO Refuser un argument null.
-        // TODO Refuser le bâtiment si usedArea + son aire dépasse area.
-        // TODO Refuser un second bâtiment unique déjà présent,
-        // comme la maison du Père Noël ou la tour de l'horloge.
-        // TODO L'ajouter à l'ensemble et augmenter usedArea de son aire.
+        // Refuser un argument null
+        if (building == null)
+            throw new IllegalArgumentException("Le bâtiment à ajouter est obligatoire");
+
+        // Refuser un bâtiment s'il est déjà présent
+        if (this.buildings.contains(building))
+            throw new IllegalStateException("Le bâtiment est déjà dans le village");
+
+        // Refuser un second bâtiment unique déjà présent
+        // comme la maison du Père Noël ou la tour de l'horloge
+        if (building instanceof UniqueBuilding)
+            for (Building alreadyThere : this.buildings)
+                if (alreadyThere.getClass() == building.getClass())
+                    throw new IllegalStateException("Un bâtiment de ce type est déjà présent");
+
+        // Refuser le bâtiment si usedArea + son aire dépasse area
+        if (this.usedArea + building.getArea() > this.area)
+            throw new IllegalStateException("Plus de place dans le village pour un nouveau bâtiment");
+
+        // L'ajouter à l'ensemble et augmenter usedArea de son aire
+        this.buildings.add(building);
+        this.usedArea += building.getArea();
     }
 
     /**
