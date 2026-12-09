@@ -276,6 +276,21 @@ public final class Village {
     }
 
     /**
+     * Choisit un bâtiment du village au hasard.
+     * <p>
+     * S'il n'y a aucun bâtiment, la méthode retourne {@code null}.
+     *
+     * @return Un bâtiment du village, ou {@code null} si le village n'en a aucun.
+     */
+    private Building getRandomBuilding() {
+        List<Building> buildings = new ArrayList<>(this.buildings);
+        if (buildings.isEmpty())
+            return null;
+
+        return buildings.get(random.nextInt(buildings.size()));
+    }
+
+    /**
      * Salit un bâtiment choisi au hasard.
      * <p>
      * La propreté baisse d'un niveau par {@code toGetDirtier},
