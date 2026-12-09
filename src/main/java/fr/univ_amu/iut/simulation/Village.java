@@ -3,8 +3,9 @@ package fr.univ_amu.iut.simulation;
 import fr.univ_amu.iut.building.UniqueBuilding;
 import fr.univ_amu.iut.building.occupiable.OccupiableBuilding;
 import fr.univ_amu.iut.food.Food;
-import java.util.Set;
-import java.util.HashSet;
+
+import java.util.*;
+
 import fr.univ_amu.iut.building.Building;
 import fr.univ_amu.iut.character.Character;
 
@@ -27,6 +28,8 @@ import fr.univ_amu.iut.character.Character;
  * @author Alexandre SBEGHEN
  */
 public final class Village {
+    private final Random random;
+
     private final Santa santa;
     private final double area;
     private double usedArea;
@@ -51,6 +54,8 @@ public final class Village {
             throw new IllegalArgumentException("La superficie doit être strictement positive");
         if (capacity <= 0)
             throw new IllegalArgumentException("La capacité doit être strictement positive");
+
+        this.random = new Random();
 
         this.santa = new Santa();
         this.area = area;
@@ -217,19 +222,24 @@ public final class Village {
     /**
      * Affame un personnage choisi au hasard.
      * <p>
-     * La faim augmente par {@code increaseHunger}, qui refuse un montant
-     * qui n'est pas strictement positif. Le personnage modifié est retourné.
+     * La faim augmente de {@code 0.1} par {@code increaseHunger},
+     * qui refuse un montant qui n'est pas strictement positif.
+     * Le personnage modifié est retourné.
+     * S'il n'y a aucun personnage, la méthode retourne {@code null}.
      *
-     * @return Le personnage affamé.
+     * @return Le personnage affamé, ou {@code null} si le village est vide.
      */
     public Character randomlyMakeACharacterHungrier() {
-        // TODO Choisir un personnage présent au hasard.
-        // TODO Appeler increaseHunger avec un montant strictement positif.
-        // Le pas reste un choix d'équilibre.
-        // TODO Retourner ce personnage.
-        // TODO Sans personnage, personne ne peut être retourné :
-        // trancher entre null et une exception.
-        return null;
+        // Choisir un personnage présent au hasard
+        // Retourner null si aucun n'est présent dans le village
+        List<Character> characters = new ArrayList<>(getCharacters());
+        if (characters.isEmpty())
+            return null;
+
+        Character randomCharacter = characters.get(random.nextInt(characters.size()));
+        randomCharacter.increaseHunger(0.1);
+
+        return randomCharacter;
     }
 
     /**
