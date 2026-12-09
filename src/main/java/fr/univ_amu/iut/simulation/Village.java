@@ -1,5 +1,6 @@
 package fr.univ_amu.iut.simulation;
 
+import fr.univ_amu.iut.building.occupiable.OccupiableBuilding;
 import fr.univ_amu.iut.food.Food;
 import java.util.Set;
 import java.util.HashSet;
@@ -58,22 +59,65 @@ public final class Village {
     }
 
     /**
+     * Indique si un personnage est déjà logé dans le village.
+     * <p>
+     * Il l'est dès qu'il est l'occupant d'un bâtiment du village.
+     *
+     * @param character Le personnage à chercher.
+     * @return {@code true} si ce personnage occupe déjà un bâtiment.
+     */
+    private boolean isHoused(Character character) {
+        for (Building b : this.buildings)
+            // occupiable est le même bâtiment, seulement s'il peut accueillir.
+            // Un bâtiment quelconque n'a pas d'occupants.
+            if (b instanceof OccupiableBuilding<?> occupiable
+                    && occupiable.getOccupants().contains(character))
+                    return true;
+        return false;
+    }
+
+    /**
      * Ajoute un personnage dans un bâtiment du village.
      * <p>
-     * Le bâtiment doit déjà faire partie du village et pouvoir
-     * accueillir ce personnage. Un personnage déjà présent,
+     * Le personnage et le bâtiment partagent le même type d'occupant.
+     * Le bâtiment doit déjà faire partie du village.
+     * Un personnage déjà logé, un bâtiment qui n'accueille personne,
      * ou une capacité d'accueil du village déjà atteinte, est refusé.
+     * La règle propre au bâtiment est ensuite déléguée à {@code welcome}.
      *
+     * @param <Occupant> Type d'occupant accepté par le bâtiment.
      * @param character Le personnage à ajouter.
      * @param to Le bâtiment de destination.
+     * @throws IllegalArgumentException Si {@code character} ou {@code to} est absent,
+     *         ou si {@code to} n'appartient pas au village.
+     * @throws IllegalStateException Si le bâtiment n'accueille personne,
+     *         si le personnage est déjà logé,
+     *         ou si la capacité d'accueil du village est atteinte.
      */
-    public void addCharacter(Character character, Building to) {
-        // TODO Refuser un argument null.
-        // TODO Vérifier que to est un bâtiment du village
-        // et qu'il peut accueillir des personnages.
-        // TODO Refuser le personnage s'il est déjà dans un bâtiment,
-        // ou si le nombre de personnages atteint capacity.
-        // TODO Laisser le bâtiment appliquer sa propre règle d'accueil.
+    public <Occupant extends Character> void addCharacter(Occupant character, OccupiableBuilding<Occupant> to) {
+        // Refuser un personnage null
+        if (character == null)
+            throw new IllegalArgumentException("Le personnage à ajouter est obligatoire");
+
+        // Vérifier que to est présent et est un bâtiment du village
+        if (to == null)
+            throw new IllegalArgumentException("Le bâtiment de destination est obligatoire");
+        if (!this.buildings.contains(to))
+            throw new IllegalArgumentException("Le bâtiment de destination n'appartient pas au village");
+
+        // et qu'il peut accueillir des personnages
+        if (to.getCapacity() == 0)
+            throw new IllegalStateException("Le bâtiment n'accueille personne");
+
+        // Refuser le personnage s'il est déjà dans un bâtiment
+        if (isHoused(character))
+            throw new IllegalStateException("Le personnage est déjà dans un bâtiment");
+        // ou si le nombre de personnages atteint la capacité du village
+        if (numberOfCharacters() >= this.capacity)
+            throw new IllegalStateException("La capacité d'accueil du village est atteinte");
+
+        // Laisser le bâtiment appliquer sa propre règle d'accueil
+        to.welcome(character);
     }
 
     /**
@@ -102,10 +146,11 @@ public final class Village {
      * @return Le nombre de personnages présents.
      */
     public int numberOfCharacters() {
-        // TODO Additionner les occupants de chaque bâtiment
-        // qui peut en accueillir.
-        // TODO Retourner ce total à la place de 0.
-        return 0;
+        int count = 0;
+        for (Building building : this.buildings)
+            if (building instanceof OccupiableBuilding<?> occupiable)
+                count += occupiable.numberOfOccupants();
+        return count;
     }
 
     /**
