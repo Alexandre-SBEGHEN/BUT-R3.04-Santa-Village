@@ -258,19 +258,21 @@ public final class Village {
     /**
      * Fatigue un personnage choisi au hasard.
      * <p>
-     * La fatigue augmente par {@code increaseFatigue}, qui refuse un montant
-     * qui n'est pas strictement positif. Le personnage modifié est retourné.
+     * La fatigue augmente de {@code 0.1} par {@code increaseFatigue},
+     * qui refuse un montant qui n'est pas strictement positif.
+     * Le personnage modifié est retourné.
+     * S'il n'y a aucun personnage, la méthode retourne {@code null}.
      *
-     * @return Le personnage fatigué.
+     * @return Le personnage fatigué, ou {@code null} si le village est vide.
      */
     public Character randomlyMakeACharacterMoreTired() {
-        // TODO Choisir un personnage présent au hasard.
-        // TODO Appeler increaseFatigue avec un montant strictement positif.
-        // Le pas reste un choix d'équilibre.
-        // TODO Retourner ce personnage.
-        // TODO Sans personnage, personne ne peut être retourné :
-        // trancher entre null et une exception.
-        return null;
+        // Choisir un personnage présent au hasard.
+        Character randomCharacter = getRandomCharacter();
+        if (randomCharacter == null)
+            return null;
+        randomCharacter.increaseFatigue(0.1);
+
+        return randomCharacter;
     }
 
     /**
