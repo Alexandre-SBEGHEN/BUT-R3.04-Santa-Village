@@ -181,10 +181,12 @@ public final class Village {
      * @return L'ensemble des personnages présents.
      */
     public Set<Character> getCharacters() {
-        // TODO Réunir les occupants de chaque bâtiment accueillant.
-        // TODO Retourner une copie de cet ensemble, vide s'il n'y a
-        // personne, jamais null.
-        return null;
+        // Réunir les occupants de chaque bâtiment accueillant
+        HashSet<Character> characters = new HashSet<>();
+        for (Building building : this.buildings)
+            if (building instanceof OccupiableBuilding<?> occupiable)
+                characters.addAll(occupiable.getOccupants());
+        return Set.copyOf(characters);
     }
 
     /**
