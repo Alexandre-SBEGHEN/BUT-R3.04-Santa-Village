@@ -48,14 +48,16 @@ abstract class Building {
  + maintain(): void
 }
 
-class SantaHouse
+interface UniqueBuilding
 
-class ClockTower {
+class SantaHouse implements UniqueBuilding
+
+class ClockTower implements UniqueBuilding {
  + totalMagic(): double
  + time(): TimeStamp
 }
 
-class Pantry {
+class Pantry implements UniqueBuilding {
  - stock: Map<Food, Integer>
 
  <<create>> Pantry(open: boolean, area: double, defaultStock: int): void
