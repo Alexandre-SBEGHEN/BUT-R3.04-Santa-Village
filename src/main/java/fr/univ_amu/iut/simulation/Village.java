@@ -1,7 +1,6 @@
-package fr.univ_amu.iut;
+package fr.univ_amu.iut.simulation;
 
 import fr.univ_amu.iut.food.Food;
-import fr.univ_amu.iut.simulation.Santa;
 import java.util.Set;
 import fr.univ_amu.iut.building.Building;
 import fr.univ_amu.iut.character.Character;
