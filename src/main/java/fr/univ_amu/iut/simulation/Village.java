@@ -300,13 +300,14 @@ public final class Village {
      * @return Le bâtiment sali.
      */
     public Building randomlyMakeABuildingDirtier() {
-        // TODO Choisir un bâtiment du village au hasard.
-        // TODO Appeler toGetDirtier sur ce bâtiment.
-        // TODO Retourner ce bâtiment.
-        // TODO Sans bâtiment, trancher entre null et une exception.
-        // TODO Une réserve ne nécessite pas d'entretien :
-        // décider si elle peut quand même être salie.
-        return null;
+        // Choisir un bâtiment du village au hasard.
+        Building randomBuilding = getRandomBuilding();
+        if (randomBuilding == null)
+            return null;
+
+        randomBuilding.toGetDirtier();
+
+        return randomBuilding;
     }
 
     /**
