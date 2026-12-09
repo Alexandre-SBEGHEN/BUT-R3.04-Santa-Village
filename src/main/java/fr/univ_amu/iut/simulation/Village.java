@@ -431,8 +431,7 @@ public final class Village {
         System.out.println("Le village du Père Noël.");
         System.out.println("----------");
 
-        // TODO La variable village n'est pas lue : SpotBugs la refuse.
         // La boucle de temps n'est pas encore écrite.
-        Village village = new Village(area, capacity);
+        // TODO Faire le village et créer la boucle de temps.
     }
 }
