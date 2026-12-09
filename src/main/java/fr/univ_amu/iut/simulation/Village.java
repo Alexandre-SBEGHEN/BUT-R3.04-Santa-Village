@@ -220,6 +220,21 @@ public final class Village {
     }
 
     /**
+     * Choisit un personnage présent au hasard.
+     * <p>
+     * S'il n'y a aucun personnage, la méthode retourne {@code null}.
+     *
+     * @return Un personnage du village, ou {@code null} si le village est vide.
+     */
+    private Character getRandomCharacter() {
+        List<Character> characters = new ArrayList<>(getCharacters());
+        if (characters.isEmpty())
+            return null;
+
+        return characters.get(random.nextInt(characters.size()));
+    }
+
+    /**
      * Affame un personnage choisi au hasard.
      * <p>
      * La faim augmente de {@code 0.1} par {@code increaseHunger},
@@ -232,11 +247,9 @@ public final class Village {
     public Character randomlyMakeACharacterHungrier() {
         // Choisir un personnage présent au hasard
         // Retourner null si aucun n'est présent dans le village
-        List<Character> characters = new ArrayList<>(getCharacters());
-        if (characters.isEmpty())
+        Character randomCharacter = getRandomCharacter();
+        if (randomCharacter == null)
             return null;
-
-        Character randomCharacter = characters.get(random.nextInt(characters.size()));
         randomCharacter.increaseHunger(0.1);
 
         return randomCharacter;
