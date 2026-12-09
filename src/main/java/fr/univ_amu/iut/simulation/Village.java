@@ -2,6 +2,7 @@ package fr.univ_amu.iut.simulation;
 
 import fr.univ_amu.iut.food.Food;
 import java.util.Set;
+import java.util.HashSet;
 import fr.univ_amu.iut.building.Building;
 import fr.univ_amu.iut.character.Character;
 
@@ -10,8 +11,11 @@ import fr.univ_amu.iut.character.Character;
  * <p>
  * Il possède l'unique Père Noël, une superficie maximale,
  * la superficie déjà occupée par les bâtiments, une capacité
- * d'accueil et les bâtiments actuels. Ces limites décident
- * si un bâtiment ou un personnage peut encore être ajouté.
+ * d'accueil et les bâtiments actuels. La superficie maximale
+ * et la capacité sont fixées à la création. La superficie
+ * occupée part de zéro et aucun bâtiment n'est encore présent.
+ * Ces limites décident si un bâtiment ou un personnage
+ * peut encore être ajouté.
  * <p>
  * La méthode principale modélise le temps : l'état des
  * personnages, la propreté des bâtiments et les réserves
@@ -20,30 +24,37 @@ import fr.univ_amu.iut.character.Character;
  *
  * @author Alexandre SBEGHEN
  */
-public class Village {
+public final class Village {
     private final Santa santa;
     private final double area;
     private double usedArea;
-    private int capacity;
+    private final int capacity;
     private Set<Building> buildings;
 
     /**
      * Crée un village.
      * <p>
-     * Retient la superficie maximale et crée le Père Noël du village.
-     * La superficie déjà occupée, la capacité d'accueil et l'ensemble
-     * des bâtiments ne sont pas encore préparés.
+     * Retient la superficie maximale et la capacité d'accueil,
+     * crée le Père Noël, part d'une superficie occupée nulle
+     * et d'un ensemble de bâtiments vide.
      *
      * @param area Superficie maximale du village, en mètres carrés.
+     * @param capacity Capacité d'accueil maximale, en nombre de personnages.
+     *
+     * @throws IllegalArgumentException Si {@code area} est nulle, négative
+     *         ou {@code NaN}, ou si {@code capacity} n'est pas strictement positive.
      */
-    public Village(double area) {
-        // TODO Refuser une superficie nulle, négative ou NaN,
-        // avec le même critère que l'aire d'un bâtiment.
-        // TODO Initialiser usedArea à 0.
-        // TODO Retenir la capacité d'accueil maximale du village.
-        // TODO Créer un ensemble de bâtiments vide.
+    public Village(double area, int  capacity) {
+        if (area <= 0 || Double.isNaN(area))
+            throw new IllegalArgumentException("La superficie doit être strictement positive");
+        if (capacity <= 0)
+            throw new IllegalArgumentException("La capacité doit être strictement positive");
+
         this.santa = new Santa();
         this.area = area;
+        this.usedArea = 0;
+        this.capacity = capacity;
+        this.buildings = new HashSet<>();
     }
 
     /**
@@ -249,20 +260,27 @@ public class Village {
     /**
      * Point d'entrée du programme.
      * <p>
-     * Sans argument, affiche le mode d'emploi et s'arrête.
-     * Le premier argument est lu comme la superficie maximale.
-     * Une valeur qui n'est pas un nombre réel arrête le programme
-     * avec un message d'erreur. Sinon, affiche le titre et crée le village.
+     * Moins de deux arguments : affiche le mode d'emploi et s'arrête.
+     * Les arguments attendus sont :
+     * <ul>
+     *   <li>la superficie maximale, en mètres carrés ;</li>
+     *   <li>la capacité d'accueil maximale.</li>
+     * </ul>
+     * Un texte qui n'est pas un nombre, ou un nombre négatif ou nul,
+     * arrête le programme avec un message d'erreur.
+     * Sinon, affiche le titre et crée le village.
      *
      * @param args Arguments de la ligne de commande.
-     *             Le premier est la superficie maximale, en mètres carrés.
      */
     public static void main(String[] args) {
         // Si aucun argument n'est entré
-        if (args.length == 0) {
+        if (args.length < 2) {
             System.out.println("Le village du Père Noël");
             System.out.println();
-            System.out.printf("Usage : %s <superficie du village en m2>%n", System.getProperty("sun.java.command"));
+            System.out.printf(
+                    "Usage : %s <superficie du village en m2> <capacité maximale d'habitants>%n",
+                    System.getProperty("sun.java.command")
+            );
             System.exit(0);
         }
 
@@ -270,8 +288,21 @@ public class Village {
         double area = 0;
         try {
             area = Double.parseDouble(args[0]);
+            if (area <= 0)
+                throw new NumberFormatException("La superficie doit être strictement positive");
         } catch (NumberFormatException e) {
-            System.err.println("Veuillez entrer un nombre réel pour la superficie");
+            System.err.println("Veuillez entrer un nombre réel strictement positif pour la superficie");
+            System.exit(1);
+        }
+
+        // Récupération de la capacité
+        int capacity = 0;
+        try {
+            capacity = Integer.parseInt(args[1]);
+            if (capacity <= 0)
+                throw new NumberFormatException("La capacité doit être strictement positive");
+        } catch (NumberFormatException e) {
+            System.err.println("Veuillez entrer un nombre entier strictement positif pour la capacité");
             System.exit(1);
         }
 
@@ -282,6 +313,6 @@ public class Village {
 
         // TODO La variable village n'est pas lue : SpotBugs la refuse.
         // La boucle de temps n'est pas encore écrite.
-        Village village = new Village(area);
+        Village village = new Village(area, capacity);
     }
 }
