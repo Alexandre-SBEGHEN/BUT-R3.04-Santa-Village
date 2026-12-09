@@ -211,8 +211,7 @@ public final class Village {
      * @return L'ensemble des bâtiments du village.
      */
     public Set<Building> getBuildings() {
-        // TODO Retourner une copie de l'ensemble des bâtiments, jamais null.
-        return null;
+        return Set.copyOf(buildings);
     }
 
     /**
