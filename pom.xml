@@ -33,7 +33,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>fr.univ_amu.iut.App</mainClass>
+                            <mainClass>fr.univ_amu.iut.Village</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
