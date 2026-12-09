@@ -190,19 +190,30 @@ public final class Village {
     }
 
     /**
-     * Accède aux bâtiments du village.
+     * Compte les bâtiments du village.
      * <p>
-     * Le diagramme prévoit deux opérations : {@code numberOfBuildings}
-     * retourne leur nombre, {@code getBuildings} retourne leur ensemble.
-     * Cette méthode porte le second nom et le type de retour du premier.
+     * Le décompte porte sur tous les bâtiments,
+     * qu'ils accueillent des personnages ou non.
      *
-     * @return Le nombre de bâtiments, d'après le type actuel.
+     * @return Le nombre de bâtiments.
      */
-    public int getBuildings() {
-        // TODO Séparer numberOfBuildings(): int et getBuildings(): Set<Building>.
-        // TODO numberOfBuildings retourne la taille de l'ensemble des bâtiments.
-        // TODO getBuildings retourne une copie de cet ensemble, jamais null.
+    public int numberOfBuildings() {
+        // TODO Retourner la taille de l'ensemble des bâtiments.
         return 0;
+    }
+
+    /**
+     * Donne les bâtiments du village.
+     * <p>
+     * La collection rendue est une copie de l'ensemble.
+     * Elle est vide s'il n'y a aucun bâtiment, et jamais {@code null}.
+     * La modifier ne change pas les bâtiments du village.
+     *
+     * @return L'ensemble des bâtiments du village.
+     */
+    public Set<Building> getBuildings() {
+        // TODO Retourner une copie de l'ensemble des bâtiments, jamais null.
+        return null;
     }
 
     /**
