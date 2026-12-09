@@ -6,11 +6,17 @@ import fr.univ_amu.iut.building.Building;
 import fr.univ_amu.iut.character.Character;
 
 /**
- * Village du Père Noël.
+ * Village du Père Noël, lieu et point d'entrée de la simulation.
  * <p>
- * Point d'entrée de la simulation. Il possède le Père Noël,
- * une superficie maximale, la superficie déjà occupée,
- * une capacité d'accueil et les bâtiments actuels.
+ * Il possède l'unique Père Noël, une superficie maximale,
+ * la superficie déjà occupée par les bâtiments, une capacité
+ * d'accueil et les bâtiments actuels. Ces limites décident
+ * si un bâtiment ou un personnage peut encore être ajouté.
+ * <p>
+ * La méthode principale modélise le temps : l'état des
+ * personnages, la propreté des bâtiments et les réserves
+ * évoluent, puis la main passe au Père Noël. L'examen,
+ * l'entretien et le transfert lui sont délégués.
  *
  * @author Alexandre SBEGHEN
  */
