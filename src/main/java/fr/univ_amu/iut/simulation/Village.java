@@ -2,6 +2,7 @@ package fr.univ_amu.iut.simulation;
 
 import fr.univ_amu.iut.building.UniqueBuilding;
 import fr.univ_amu.iut.building.occupiable.OccupiableBuilding;
+import fr.univ_amu.iut.building.unoccupiable.Pantry;
 import fr.univ_amu.iut.food.Food;
 
 import java.util.*;
@@ -276,14 +277,17 @@ public final class Village {
     }
 
     /**
-     * Choisit un bâtiment du village au hasard.
+     * Choisit un bâtiment du village au hasard, en écartant les réserves.
      * <p>
-     * S'il n'y a aucun bâtiment, la méthode retourne {@code null}.
+     * Une réserve n'a pas d'entretien. S'il ne reste aucun autre bâtiment,
+     * la méthode retourne {@code null}.
      *
-     * @return Un bâtiment du village, ou {@code null} si le village n'en a aucun.
+     * @return Un bâtiment du village, autre qu'une réserve,
+     *         ou {@code null} s'il n'en reste aucun.
      */
-    private Building getRandomBuilding() {
+    private Building getRandomBuildingExcludingPantries() {
         List<Building> buildings = new ArrayList<>(this.buildings);
+        buildings.removeIf(building -> building instanceof Pantry);
         if (buildings.isEmpty())
             return null;
 
@@ -291,17 +295,18 @@ public final class Village {
     }
 
     /**
-     * Salit un bâtiment choisi au hasard.
+     * Salit un bâtiment choisi au hasard, autre qu'une réserve.
      * <p>
      * La propreté baisse d'un niveau par {@code toGetDirtier},
      * sans descendre sous le degré le plus sale.
      * Le bâtiment modifié est retourné.
+     * S'il ne reste aucun bâtiment à salir, la méthode retourne {@code null}.
      *
-     * @return Le bâtiment sali.
+     * @return Le bâtiment sali, ou {@code null} s'il n'y en a aucun.
      */
     public Building randomlyMakeABuildingDirtier() {
         // Choisir un bâtiment du village au hasard.
-        Building randomBuilding = getRandomBuilding();
+        Building randomBuilding = getRandomBuildingExcludingPantries();
         if (randomBuilding == null)
             return null;
 
