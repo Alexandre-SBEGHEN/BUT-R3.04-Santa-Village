@@ -18,7 +18,7 @@ import java.util.Set;
  * @see Character
  * @see Building
  *
- * @author Alexandre SBEGHEN
+ * @author Alexandre SBEGHEN et Kawthar la boss
  *
  * @param <Occupant> Type des personnages occupants.
  */
@@ -114,6 +114,7 @@ public abstract class OccupiableBuilding<Occupant extends Character> extends Bui
      *
      * @param character Personnage à accueillir
      */
+  
     public abstract void welcome(Occupant character);
     /**
      * Ajoute un occupant au bâtiment.
