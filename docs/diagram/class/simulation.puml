@@ -39,6 +39,8 @@ class Village {
  + checkup(building: Building): void
  + askForMaintenance(building: Building): void
  + transfer(character: Character, destination: Building): void
+
+ + {static} main(args: String[]): void
 }
 
 @enduml
