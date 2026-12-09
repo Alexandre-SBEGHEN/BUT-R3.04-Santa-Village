@@ -3,11 +3,11 @@ package fr.univ_amu.iut;
 /**
  * Classe principale du programme.
  */
-public class App {
+public class Village {
     /**
      * Empêche l'instanciation : cette classe ne sert qu'à lancer le programme.
      */
-    private App() {
+    private Village() {
     }
 
     /**
