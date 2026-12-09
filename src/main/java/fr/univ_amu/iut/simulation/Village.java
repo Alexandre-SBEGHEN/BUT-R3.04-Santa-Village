@@ -198,8 +198,7 @@ public final class Village {
      * @return Le nombre de bâtiments.
      */
     public int numberOfBuildings() {
-        // TODO Retourner la taille de l'ensemble des bâtiments.
-        return 0;
+        return buildings.size();
     }
 
     /**
