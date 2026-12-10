@@ -92,6 +92,16 @@ class Lycanthrope {
  - impetuosity: int
  - pack: Pack
 
+ + getAgeCategory(): AgeCategory
+ + setAgeCategory(ageCategory: AgeCategory): void
+ + getForce(): int
+ + setforce(force: int): void
+ + getDominanceFactor: int
+ + setDominanceFactor(dominanceFactor: int): void
+ + getDominanceRank(): DominanceRank
+ + setDominanceRank(dominanceRank DominanceRank): void
+ + getImpetuosity(): int
+ + setImpetuosity(impetuosity: int): void
  + level(): double
  + showCharacteristics(): void
  + howl(howlType: HowlType): Howl
@@ -105,6 +115,8 @@ class AlphaCouple {
  - male: Lycanthrope
  - female: Lycanthrope
 
+ + getMale(): Lycanthrope
+ + getFemale(): Lycanthrope
  + showCharacteristics(): void
  + reproduce(): Set<Lycanthrope>
 }
