@@ -240,31 +240,62 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         return new Howl(howlType, this);
     }
     /**
-     * Permet au lycanthrope d'entendre un hurlement et d'y réagir.
+     * Réagit à un hurlement entendu.
      *
      * @param howl Le hurlement entendu.
+     * @throws IllegalArgumentException Si le hurlement est null.
      */
     public void hear(Howl howl) {
         if (howl == null) {
             throw new IllegalArgumentException("Le hurlement ne peut pas être null.");
         }
-        //TODO gérer les réaction en fonction du type d'heurlment
+        Lycanthrope emitter = howl.getEmitter();
+
+        if (emitter == this) {
+            return;
+        }
+
+        if (howl.getType() == HowlType.DOMINATION) {
+            HowlType response = level() <= emitter.level()
+                    || dominanceRank == DominanceRank.OMEGA
+                    ? HowlType.SUBMISSION
+                    : HowlType.AGGRESSION;
+
+            howl(response);
+            dominanceFactor--;
+        }
     }
     /**
      * Tente de dominer un autre lycanthrope.
      *
      * @param target Le lycanthrope ciblé.
-     * @return Le hurlement de domination si une tentative est effectuée,
-     *         null si aucune tentative n'est effectuée.
-     * @throws IllegalArgumentException si la cible est null.
+     * @return Le hurlement de domination à diffuser, ou null si aucune
+     *         tentative n'est effectuée.
+     * @throws IllegalArgumentException Si la cible est null.
      */
     public Howl dominate(Lycanthrope target) {
         if (target == null) {
             throw new IllegalArgumentException("La cible ne peut pas être null.");
         }
-        //TODO faut la casse PAck pour faire les autres vérifications
-        return null;
 
+        if (pack == null || pack != target.getPack()
+                || (target.getSex() == Sex.FEMALE
+                && target.getDominanceRank() == DominanceRank.ALPHA)
+                || force + impetuosity < target.getForce()) {
+            return null;
+        }
+
+        if (level() > target.level()
+                || target.getDominanceRank() == DominanceRank.OMEGA) {
+            DominanceRank oldRank = dominanceRank;
+            dominanceRank = target.getDominanceRank();
+            target.setDominanceRank(oldRank);
+
+            dominanceFactor++;
+            target.setDominanceFactor(target.getDominanceFactor() - 1);
+        }
+
+        return howl(HowlType.DOMINATION);
     }
     /**
      * Permet au lycanthrope de quitter sa meute.
