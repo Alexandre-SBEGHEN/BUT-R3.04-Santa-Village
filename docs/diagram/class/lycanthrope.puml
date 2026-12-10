@@ -81,6 +81,8 @@ class Howl {
  - type: HowlType
  - emitter: Lycanthrope
 
+ + getType(): HowlType
+ + getEmitter(): Lycanthrope
  + showCharacteristics(): void
 }
 
