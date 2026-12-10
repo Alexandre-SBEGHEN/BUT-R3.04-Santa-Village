@@ -1,6 +1,7 @@
 package fr.univ_amu.iut.character.creature.lycanthrope.colony;
 
 import fr.univ_amu.iut.character.creature.lycanthrope.Lycanthrope;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 /**
  * Représente un hurlement émis par un lycanthrope.
@@ -22,6 +23,10 @@ public class Howl {
      * @param type Le type du hurlement.
      * @param emitter Le lycanthrope qui l'émet.
      */
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP2",
+            justification = "Le hurlement conserve son émetteur pour que la colonie puisse l'identifier."
+    )
     public Howl(HowlType type, Lycanthrope emitter) {
         this.type = type;
         this.emitter = emitter;
