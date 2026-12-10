@@ -68,6 +68,23 @@ public final class Pantry extends Building {
     }
 
     /**
+     * Ajoute une quantité de nourriture dans la réserve.
+     * <p>
+     * Le stock de cette nourriture augmente de {@code howMany}.
+     *
+     * @param food La nourriture à augmenter.
+     * @param howMany La quantité à ajouter.
+     * @throws IllegalArgumentException Si {@code howMany} n'est pas strictement positif.
+     */
+    public void add(Food food, int howMany) {
+        if (howMany <= 0)
+            throw new IllegalArgumentException("Le montant doit être strictement positif");
+
+        int current = stock.get(food);
+        this.stock.replace(food, current + howMany);
+    }
+
+    /**
      * Prélève une quantité de nourriture dans la réserve.
      * Si le stock est inférieur à la demande, seule la quantité
      * restante est retirée.

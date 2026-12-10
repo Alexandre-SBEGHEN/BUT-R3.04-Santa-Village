@@ -64,6 +64,7 @@ class Pantry implements UniqueBuilding {
  <<create>> Pantry(open: boolean, area: double): void
  - initializeStock(int defaultStock): void
  + getStock(): Map<Food, Integer>
+ + add(food: Food, howMany: int): void
  + take(food: Food, howMany: int): int
  + take(food: Food): int
 }

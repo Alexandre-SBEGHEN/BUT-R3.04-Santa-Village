@@ -17,12 +17,15 @@ class Santa {
 }
 
 class Village {
+ - random : Random {readOnly}
+
  - santa: Santa
  - area: double
  - usedArea: double
  - capacity: int
  - buildings: Set<Building>
 
+ - isHoused(character: Character): boolean
  + addCharacter(character: Character, to: Building): void
  + addBuilding(building: Building): void
 
@@ -34,8 +37,10 @@ class Village {
  - getRandomCharacter(): Character
  + randomlyMakeACharacterHungrier(): Character
  + randomlyMakeACharacterMoreTired(): Character
+ - getRandomBuildingExcludingPantries(): Building
  + randomlyMakeABuildingDirtier(): Building
- + randomlyIncreaseFoodStock(): Food
+ - getRandomPantry(): Pantry
+ + randomlyIncreaseFoodStock(): Map<Food, Integer>
 
  + checkup(building: Building): void
  + askForMaintenance(building: Building): void

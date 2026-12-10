@@ -62,6 +62,41 @@ public class PantryTest {
     }
 
     /**
+     * Vérifie qu'une quantité strictement positive
+     * augmente seulement le stock de cette nourriture.
+     */
+    @Test
+    void addWithPositiveAmount() {
+        Pantry pantry = new Pantry(5, 5);
+        pantry.add(Food.BARLEY_SUGAR, 3);
+        assertFoodChanged(pantry, Food.BARLEY_SUGAR, 8, 5);
+    }
+
+    /**
+     * Vérifie qu'une quantité nulle est refusée
+     * et laisse le stock intact.
+     */
+    @Test
+    void addWithZeroAmount() {
+        Pantry pantry = new Pantry(5, 5);
+        for (Food f: Food.values())
+            assertThrows(IllegalArgumentException.class, () -> pantry.add(f, 0));
+        assertEveryFood(pantry, 5);
+    }
+
+    /**
+     * Vérifie qu'une quantité négative est refusée
+     * et laisse le stock intact.
+     */
+    @Test
+    void addWithNegativeAmount() {
+        Pantry pantry = new Pantry(5, 5);
+        for (Food f: Food.values())
+            assertThrows(IllegalArgumentException.class, () -> pantry.add(f, -1));
+        assertEveryFood(pantry, 5);
+    }
+
+    /**
      * Vérifie qu'une unité est prélevée quand le stock
      * de cette nourriture n'est pas vide, et qu'il baisse d'une unité.
      */
