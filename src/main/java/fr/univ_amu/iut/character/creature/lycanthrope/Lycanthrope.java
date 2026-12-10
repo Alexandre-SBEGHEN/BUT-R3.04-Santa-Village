@@ -21,6 +21,11 @@ import fr.univ_amu.iut.character.creature.lycanthrope.colony.Pack;
  */
 public class Lycanthrope extends Creature implements FantasticBeing {
 
+    /**
+     * Niveau à partir duquel un lycanthrope peut se transformer en humain.
+     */
+    private static final double HUMAN_TRANSFORMATION_LEVEL = 30;
+
     private AgeCategory ageCategory;
     private int force;
     private int dominanceFactor;
@@ -271,9 +276,17 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
     /**
      * Permet au lycanthrope de se transformer en humain.
+     * <p>
+     * La transformation n'est possible que si son niveau atteint
+     * {@code HUMAN_TRANSFORMATION_LEVEL}. Il quitte alors sa meute, ce qui efface
+     * son rang et peut dissoudre le couple α. Cela équivaut à sa disparition
+     * de la colonie. Sans effet si son niveau est insuffisant.
      */
     public void turnIntoHuman() {
-        //TODO : la transformation en humain
+        if (level() < HUMAN_TRANSFORMATION_LEVEL) {
+            return;
+        }
+        leavePack();
     }
 
     /**
