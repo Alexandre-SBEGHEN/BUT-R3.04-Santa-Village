@@ -18,6 +18,8 @@
 ---
 
 ## Documentation
+Le manuel d'utilisation, avec les scénarios pas à pas, est dans [`docs/MANUAL.md`](docs/MANUAL.md).
+
 La documentation du projet peut être générée dans le répertoire `target/site/apidocs/` via la commande
 ```shell
 ./mvnw javadoc:javadoc
