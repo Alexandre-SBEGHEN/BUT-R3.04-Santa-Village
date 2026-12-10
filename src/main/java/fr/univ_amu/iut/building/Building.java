@@ -113,10 +113,8 @@ public abstract class Building {
      * @throws IllegalStateException Si le bâtiment est déjà propre.
      */
     public void maintain() {
-        if (this.cleanliness != Cleanliness.BAD) {
-            throw new IllegalStateException(
-                    "Le bâtiment doit être sale pour être entretenu."
-            );
+        if (this.cleanliness == Cleanliness.GOOD) {
+            throw new IllegalStateException("Le bâtiment est déjà propre.");
         }
         this.cleanliness = Cleanliness.GOOD;
     }

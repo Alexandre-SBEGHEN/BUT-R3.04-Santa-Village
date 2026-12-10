@@ -47,6 +47,18 @@ class Village {
  + transfer(character: Character, destination: Building): void
 
  + {static} main(args: String[]): void
+ - {static} passHour(village: Village, actions: int): int
+ - {static} waitHours(village: Village, actions: int, hours: int): int
+ - {static} spend(actions: int): int
+ - {static} showChoices(now: TimeStamp, actions: int): void
+ - {static} chooseBuilding(village: Village, scanner: Scanner): Building
+ - {static} readHours(scanner: Scanner): int
+ - {static} showSplash(village: Village): void
+ - {static} snowSky(ice: String, reset: String, frame: int): String
+ - {static} bold(text: String): String
+ - {static} buildingLabel(building: Building): String
+ - {static} readArea(text: String): double
+ - {static} readCapacity(text: String): int
 }
 
 @enduml
