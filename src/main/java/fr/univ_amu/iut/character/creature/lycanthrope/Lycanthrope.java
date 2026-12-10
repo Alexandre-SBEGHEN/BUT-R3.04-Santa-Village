@@ -3,6 +3,10 @@ package fr.univ_amu.iut.character.creature.lycanthrope;
 import fr.univ_amu.iut.character.FantasticBeing;
 import fr.univ_amu.iut.character.Sex;
 import fr.univ_amu.iut.character.creature.Creature;
+import fr.univ_amu.iut.character.creature.lycanthrope.colony.DominanceRank;
+import fr.univ_amu.iut.character.creature.lycanthrope.colony.Howl;
+import fr.univ_amu.iut.character.creature.lycanthrope.colony.HowlType;
+
 
 /**
  * Représente un lycanthrope dans le jeu.
@@ -14,6 +18,15 @@ import fr.univ_amu.iut.character.creature.Creature;
  * @author Kawthar CHAIB EDDOUR.
  */
 public class Lycanthrope extends Creature implements FantasticBeing {
+
+    private AgeCategory ageCategory;
+    private int force;
+    private int dominanceFactor;
+    private DominanceRank dominanceRank;
+    private int impetuosity;
+
+    //TODO Ajouter l'attribut Pack
+
     /**
      * Construit un lycanthrope avec un nom, un sexe et un âge.
      *
@@ -23,6 +36,215 @@ public class Lycanthrope extends Creature implements FantasticBeing {
      */
     public Lycanthrope(String name, Sex sex, int age) {
         super(name, sex, age);
+
+        this.ageCategory = AgeCategory.YOUNG;
+        this.force = 0;
+        this.dominanceFactor = 0;
+        this.dominanceRank = null;
+        this.impetuosity = 0;
+        //TODO ajouter this.pack
+    }
+    /**
+     * Retourne la catégorie d'âge du lycanthrope.
+     *
+     * @return La catégorie d'âge.
+     */
+    public AgeCategory getAgeCategory() {
+        return ageCategory;
+    }
+
+    /**
+     * Modifie la catégorie d'âge du lycanthrope.
+     *
+     * @param ageCategory La nouvelle catégorie d'âge.
+     * @throws IllegalArgumentException si la catégorie est null.
+     */
+    public void setAgeCategory(AgeCategory ageCategory) {
+        if (ageCategory == null) {
+            throw new IllegalArgumentException("La catégorie d'âge ne peut pas être null.");
+        }
+        this.ageCategory = ageCategory;
+    }
+    /**
+     * Retourne la force du lycanthrope.
+     *
+     * @return La force.
+     */
+    public int getForce() {
+        return force;
+    }
+    /**
+     * Modifie la force du lycanthrope.
+     *
+     * @param force La nouvelle force.
+     * @throws IllegalArgumentException si la force est négative.
+     */
+    public void setForce(int force) {
+        if (force < 0 ) {
+            throw new IllegalArgumentException("La force ne peut pas être négative.");
+        }
+        this.force = force;
+    }
+
+    /**
+     * Retourne le facteur de domination du lycanthrope.
+     *
+     * @return Le facteur de domination.
+     */
+    public int getDominanceFactor() {
+        return dominanceFactor;
+    }
+
+    /**
+     * Modifie le facteur de domination du lycanthrope.
+     *
+     * @param dominanceFactor Le nouveau facteur de domination.
+     */
+    public void setDominanceFactor(int dominanceFactor) {
+        this.dominanceFactor = dominanceFactor;
+    }
+
+    /**
+     * Retourne le rang de domination du lycanthrope.
+     *
+     * @return Le rang.
+     */
+    public DominanceRank getDominanceRank() {
+        return dominanceRank;
+    }
+
+    /**
+     * Modifie le rang de domination du lycanthrope.
+     *
+     * @param dominanceRank Le nouveau rang.
+     */
+    public void setDominanceRank(DominanceRank dominanceRank) {
+        this.dominanceRank = dominanceRank;
+    }
+    /**
+     * Retourne le facteur d'impétuosité du lycanthrope.
+     *
+     * @return Le facteur d'impétuosité.
+     */
+    public int getImpetuosity() {
+        return impetuosity;
+    }
+    /**
+     * Modifie le facteur d'impétuosité du lycanthrope.
+     *
+     * @param impetuosity Le nouveau facteur d'impétuosité.
+     * @throws IllegalArgumentException si le facteur est négatif.
+     */
+    public void setImpetuosity(int impetuosity) {
+        if (impetuosity < 0) {
+            throw new IllegalArgumentException("L'impétuosité ne peut pas être négative.");
+        }
+        this.impetuosity = impetuosity;
+    }
+
+    /**
+     * Calcule le niveau du lycanthrope à partir de sa catégorie d'âge,
+     * de sa force, de son facteur de domination et de son rang.
+     *
+     * @return Le niveau du lycanthrope.
+     */
+    public double level() {
+        double level = force + dominanceFactor;
+
+        switch (ageCategory) {
+            case YOUNG:
+                level += 0;
+                break;
+            case ADULT:
+                level += 10;
+                break;
+            case OLD:
+                level += 5;
+                break;
+            default:
+                break;
+        }
+        //Pour ajouter un bonus au niveau du lycanthrope en fonction de son rang hiérarchique
+        if (dominanceRank != null) {
+            level += DominanceRank.values().length
+                    - dominanceRank.ordinal();
+        }
+
+        return level;
+    }
+
+    /**
+     * Affiche les caractéristiques du lycanthrope.
+     */
+    public void showCharacteristics() {
+        System.out.println("Nom : " + getName());
+        System.out.println("Sexe : " + getSex().getName());
+        System.out.println("Âge : " + getAge());
+        System.out.println("Catégorie d'âge : " + ageCategory.getName());
+        System.out.println("Force : " + force);
+        System.out.println("Facteur de domination : " + dominanceFactor);
+        if (dominanceRank == null) {
+            System.out.println("Rang : Aucun (solitaire)");
+        } else {
+            System.out.println("Rang : " + dominanceRank.getName());
+        }
+        System.out.println("Impétuosité : " + impetuosity);
+        System.out.println("Niveau : " + level());
+        //TODO afficher la meute quand pack sera dispo
+    }
+
+    /**
+     * Crée un hurlement du type demandé.
+     *
+     * @param howlType Le type de hurlement à émettre.
+     * @return Le hurlement crée.
+     * @throws IllegalArgumentException si le type est null.
+     */
+    public Howl howl(HowlType howlType) {
+        if (howlType == null) {
+            throw new IllegalArgumentException("Le type de hurlement ne peut pas être null.");
+        }
+        return new Howl(howlType, this);
+    }
+    /**
+     * Permet au lycanthrope d'entendre un hurlement et d'y réagir.
+     *
+     * @param howl Le hurlement entendu.
+     */
+    public void hear(Howl howl) {
+        if (howl == null) {
+            throw new IllegalArgumentException("Le hurlement ne peut pas être null.");
+        }
+        //TODO gérer les réaction en fonction du type d'heurlment
+    }
+    /**
+     * Tente de dominer un autre lycanthrope.
+     *
+     * @param target Le lycanthrope ciblé.
+     * @return Le hurlement de domination si une tentative est effectuée,
+     *         null si aucune tentative n'est effectuée.
+     * @throws IllegalArgumentException si la cible est null.
+     */
+    public Howl dominate(Lycanthrope target) {
+        if (target == null) {
+            throw new IllegalArgumentException("La cible ne peut pas être null.");
+        }
+        //TODO faut la casse PAck pour faire les autres vérifications
+        return null;
+
+    }
+    /**
+     * Permet au lycanthrope de quitter sa meute.
+     */
+    public void leavePack() {
+        //TODO à implémenter quand pack sera finie
+        // TODO : retirer le lycanthrope de sa meute et effacer son rang.
+    }
+    /**
+     * Permet au lycanthrope de se transformer en humain.
+     */
+    public void turnIntoHuman() {
+        //TODO : la transformation en humain
     }
 
     /**
