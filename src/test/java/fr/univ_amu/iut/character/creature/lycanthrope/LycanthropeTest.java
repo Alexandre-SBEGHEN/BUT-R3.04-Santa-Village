@@ -1,7 +1,9 @@
 package fr.univ_amu.iut.character.creature.lycanthrope;
 
+import fr.univ_amu.iut.building.occupiable.OccupiableBuilding;
 import fr.univ_amu.iut.character.Sex;
 import fr.univ_amu.iut.character.creature.lycanthrope.colony.DominanceRank;
+import fr.univ_amu.iut.character.creature.lycanthrope.colony.Pack;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,6 +15,21 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Kawthar CHAIB EDDOUR.
  */
 public class LycanthropeTest {
+
+    /**
+     * Bâtiment concret de test : {@code OccupiableBuilding} est abstraite.
+     */
+    private static final class TestBuilding extends OccupiableBuilding<Lycanthrope> {
+        TestBuilding() {
+            super(true, 100.0, 10);
+        }
+
+        @Override
+        public void welcome(Lycanthrope character) {
+            // rien à faire dans les tests
+        }
+    }
+
     /**
      * Vérifie les valeurs initiales d'un lycanthrope.
      */
@@ -227,5 +244,31 @@ public class LycanthropeTest {
         young.setForce(10);
 
         assertTrue(adult.level() > young.level());
+    }
+    /**
+     * Vérifie que quitter la meute retire le lycanthrope et efface son rang.
+     */
+    @Test
+    void leavePackRemovesFromPackAndClearsRank() {
+        Pack pack = new Pack(new TestBuilding());
+        Lycanthrope wolf = new Lycanthrope("L", Sex.MALE, 5);
+        wolf.setDominanceRank(DominanceRank.BETA);
+        pack.add(wolf);
+
+        wolf.leavePack();
+
+        assertNull(wolf.getPack());
+        assertNull(wolf.getDominanceRank());
+        assertTrue(pack.getLycanthropes().isEmpty());
+    }
+
+    /**
+     * Vérifie que quitter la meute sans en avoir est sans effet.
+     */
+    @Test
+    void leavePackWithoutPackDoesNothing() {
+        Lycanthrope wolf = new Lycanthrope("L", Sex.MALE, 5);
+        wolf.leavePack();
+        assertNull(wolf.getPack());
     }
 }
