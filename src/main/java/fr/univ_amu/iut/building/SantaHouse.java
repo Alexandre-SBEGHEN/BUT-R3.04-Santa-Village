@@ -5,7 +5,7 @@ package fr.univ_amu.iut.building;
  *
  * @author Kawthar CHAIB EDDOUR.
  */
-public class SantaHouse extends Building{
+public class SantaHouse extends Building implements UniqueBuilding{
     /**
      * Constructeur de la maison du Père Noël.
      *
