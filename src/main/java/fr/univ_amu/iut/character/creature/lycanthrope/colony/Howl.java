@@ -33,6 +33,28 @@ public class Howl {
     }
 
     /**
+     * Retourne le type du hurlement.
+     *
+     * @return Le type du hurlement.
+     */
+    public HowlType getType() {
+        return type;
+    }
+
+    /**
+     * Retourne le lycanthrope qui a émis le hurlement.
+     *
+     * @return Le lycanthrope émetteur.
+     */
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP",
+            justification = "Le traitement du hurlement a besoin de la référence exacte de son émetteur."
+    )
+    public Lycanthrope getEmitter() {
+        return emitter;
+    }
+
+    /**
      * Affiche le type du hurlement et son émetteur.
      */
     public void showCharacteristics() {

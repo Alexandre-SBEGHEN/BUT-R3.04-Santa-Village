@@ -112,7 +112,5 @@ public final class AlphaCouple {
             young.add(baby);
         }
         return young;
-        // TODO Avec Pack : lui laisser choisir le rang BETA ou GAMMA et vérifier
-        // la saison des amours avant l'appel à cette méthode.
     }
 }
