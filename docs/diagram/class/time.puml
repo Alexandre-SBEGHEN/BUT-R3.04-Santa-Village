@@ -1,12 +1,6 @@
 @startuml
 
 /'
-    Liaisons
-'/
-
-Time .up.> TimeStamp
-
-/'
     Classes
 '/
 
@@ -28,5 +22,11 @@ class Time {
  + getTimeStamp(): TimeStamp
  + waitFor(days: int, hours: int): TimeStamp
 }
+
+/'
+    Liaisons
+'/
+
+Time .up.> TimeStamp
 
 @enduml
