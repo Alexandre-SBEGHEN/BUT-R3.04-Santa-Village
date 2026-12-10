@@ -3,6 +3,7 @@ package fr.univ_amu.iut.character.creature.lycanthrope.colony;
 import fr.univ_amu.iut.character.Sex;
 import fr.univ_amu.iut.character.creature.lycanthrope.AgeCategory;
 import fr.univ_amu.iut.character.creature.lycanthrope.Lycanthrope;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -26,6 +27,10 @@ public final class AlphaCouple {
      * @throws IllegalArgumentException si un membre est null, si les sexes
      * sont incorrects ou si un membre n'est pas adulte.
      */
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP2",
+            justification = "Le couple doit conserver les mêmes lycanthropes que la meute."
+    )
     public AlphaCouple(Lycanthrope male, Lycanthrope female) {
         if (female == null || male == null) {
             throw new IllegalArgumentException("Les membres peuvent pas être null");
@@ -52,6 +57,10 @@ public final class AlphaCouple {
      *
      * @return le mâle du couple
      */
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP",
+            justification = "La meute doit pouvoir agir sur le même mâle que le couple alpha."
+    )
     public Lycanthrope getMale() {
         return male;
     }
@@ -61,6 +70,10 @@ public final class AlphaCouple {
      *
      * @return la femelle du couple.
      */
+    @SuppressFBWarnings(
+            value = "EI_EXPOSE_REP",
+            justification = "La meute doit pouvoir agir sur la même femelle que le couple alpha."
+    )
     public Lycanthrope getFemale() {
         return female;
     }
