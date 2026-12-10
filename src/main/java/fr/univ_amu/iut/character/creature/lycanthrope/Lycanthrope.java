@@ -1,11 +1,13 @@
 package fr.univ_amu.iut.character.creature.lycanthrope;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import fr.univ_amu.iut.character.FantasticBeing;
 import fr.univ_amu.iut.character.Sex;
 import fr.univ_amu.iut.character.creature.Creature;
 import fr.univ_amu.iut.character.creature.lycanthrope.colony.DominanceRank;
 import fr.univ_amu.iut.character.creature.lycanthrope.colony.Howl;
 import fr.univ_amu.iut.character.creature.lycanthrope.colony.HowlType;
+import fr.univ_amu.iut.character.creature.lycanthrope.colony.Pack;
 
 
 /**
@@ -24,8 +26,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     private int dominanceFactor;
     private DominanceRank dominanceRank;
     private int impetuosity;
-
-    //TODO Ajouter l'attribut Pack
+    private Pack pack;
 
     /**
      * Construit un lycanthrope avec un nom, un sexe et un âge.
@@ -42,7 +43,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         this.dominanceFactor = 0;
         this.dominanceRank = null;
         this.impetuosity = 0;
-        //TODO ajouter this.pack
+        this.pack = null;
     }
     /**
      * Retourne la catégorie d'âge du lycanthrope.
@@ -143,6 +144,28 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     /**
+     * Retourne la meute du lycanthrope.
+     *
+     * @return La meute, ou {@code null} s'il est solitaire.
+     */
+    @SuppressFBWarnings(value = "EI_EXPOSE_REP",
+            justification = "Le lycanthrope doit partager la même meute que la simulation.")
+    public Pack getPack() {
+        return pack;
+    }
+
+    /**
+     * Modifie la meute du lycanthrope. Appelé par {@link Pack}.
+     *
+     * @param pack La nouvelle meute, ou {@code null} pour un solitaire.
+     */
+    @SuppressFBWarnings(value = "EI_EXPOSE_REP2",
+            justification = "Le lycanthrope doit partager la même meute que la simulation.")
+    public void setPack(Pack pack) {
+        this.pack = pack;
+    }
+
+    /**
      * Calcule le niveau du lycanthrope à partir de sa catégorie d'âge,
      * de sa force, de son facteur de domination et de son rang.
      *
@@ -190,7 +213,12 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         }
         System.out.println("Impétuosité : " + impetuosity);
         System.out.println("Niveau : " + level());
-        //TODO afficher la meute quand pack sera dispo
+
+        if (pack == null) {
+            System.out.println("Meute : aucune (solitaire)");
+        } else {
+            System.out.println("Meute : " + pack.getLycanthropes().size() + " lycanthropes");
+        }
     }
 
     /**
@@ -237,8 +265,9 @@ public class Lycanthrope extends Creature implements FantasticBeing {
      * Permet au lycanthrope de quitter sa meute.
      */
     public void leavePack() {
-        //TODO à implémenter quand pack sera finie
-        // TODO : retirer le lycanthrope de sa meute et effacer son rang.
+        if (pack != null) {
+            pack.remove(this);
+        }
     }
     /**
      * Permet au lycanthrope de se transformer en humain.
