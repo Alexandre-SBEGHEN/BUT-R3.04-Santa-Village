@@ -1,6 +1,7 @@
 package fr.univ_amu.iut.building.unoccupiable;
 
 import fr.univ_amu.iut.building.Building;
+import fr.univ_amu.iut.building.UniqueBuilding;
 import fr.univ_amu.iut.food.Food;
 
 import java.util.Map;
@@ -16,7 +17,7 @@ import java.util.HashMap;
  *
  * @author Alexandre SBEGHEN
  */
-public final class Pantry extends Building {
+public final class Pantry extends Building implements UniqueBuilding {
     private final Map<Food, Integer> stock;
 
     /**
