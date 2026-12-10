@@ -316,20 +316,50 @@ public final class Village {
     }
 
     /**
+     * Choisit une réserve du village au hasard.
+     * <p>
+     * S'il n'y a aucune réserve, la méthode retourne {@code null}.
+     *
+     * @return Une réserve du village, ou {@code null} s'il n'y en a aucune.
+     */
+    private Pantry getRandomPantry() {
+        List<Pantry> pantries = new ArrayList<>();
+        for (Building building : this.buildings)
+            if (building instanceof Pantry pantry)
+                pantries.add(pantry);
+        if (pantries.isEmpty())
+            return null;
+
+        return pantries.get(random.nextInt(pantries.size()));
+    }
+
+    /**
      * Augmente le stock d'une nourriture choisie au hasard.
      * <p>
      * La nourriture est prise dans une réserve du village.
-     * Celle dont la quantité a augmenté est retournée.
+     * La quantité ajoutée est un entier de {@code 1} à {@code 5}.
+     * La méthode retourne une copie immuable qui associe
+     * cette nourriture à la quantité ajoutée.
+     * S'il n'y a aucune réserve, la méthode retourne {@code null}.
      *
-     * @return La nourriture dont le stock a augmenté.
+     * @return La nourriture ajoutée et sa quantité,
+     *         ou {@code null} s'il n'y a aucune réserve.
      */
-    public Food randomlyIncreaseFoodStock() {
-        // TODO Choisir une réserve du village au hasard, puis une nourriture.
-        // TODO Augmenter sa quantité. Pantry ne sait aujourd'hui que prélever :
-        // l'ajout au stock doit exister avant cet appel.
-        // TODO Retourner cette nourriture.
-        // TODO Sans réserve, trancher entre null et une exception.
-        return null;
+    public Map<Food, Integer> randomlyIncreaseFoodStock() {
+        // Choisir une réserve du village au hasard, puis une nourriture
+        Pantry pantry = getRandomPantry();
+        if (pantry == null)
+            return null;
+
+        Food[] foods = Food.values();
+        Food food = foods[random.nextInt(foods.length)];
+        int amountToAdd = random.nextInt(5) + 1; // + 1 car random.nextInt ∈ [0, 4]
+
+        pantry.add(food, amountToAdd);
+
+        Map<Food, Integer> addedFood = new HashMap<>();
+        addedFood.put(food, amountToAdd);
+        return Map.copyOf(addedFood);
     }
 
     /**
