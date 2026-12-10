@@ -14,7 +14,7 @@ OccupiableBuilding --up-|> Building
 Dormitory -----up-|> OccupiableBuilding : <<bind>> Occupant: Humanoid
 Enclosure -----up-|> OccupiableBuilding : <<bind>> Occupant: Species
 CandyShop -----up-|> OccupiableBuilding : <<bind>> Occupant: Character
-Workshop -----up-|> OccupiableBuilding : <<bind>> Occupant: Humanoid
+WorkShop -----up-|> OccupiableBuilding : <<bind>> Occupant: Humanoid
 PostOffice -----up-|> OccupiableBuilding : <<bind>> Occupant: Elf
 MagicSchool -----up-|> OccupiableBuilding : <<bind>> Occupant: Creature
 ToyShop -----up-|> OccupiableBuilding : <<bind>> Occupant: Humanoid
@@ -95,7 +95,7 @@ class CandyShop {
  + welcome(character: Occupant): void
 }
 
-class Workshop {
+class WorkShop {
  + welcome(character: Occupant): void
 }
 
